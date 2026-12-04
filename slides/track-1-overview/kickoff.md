@@ -66,21 +66,21 @@ Every tool today appears somewhere in this picture.
 
 <div class="toolbox">
 
-<div class="tool-card"><div class="tool-ic">🤖</div><strong>Claude Code</strong><span>The agent harness. It runs Claude in a loop with tools to read the issue, write the code and run your pack.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">🤖</div><strong>Claude Code</strong><span>The agent harness. It runs Claude in a loop with tools to read the issue, write the code and run your pack.</span></div>
 
-<div class="tool-card"><div class="tool-ic">🌿</div><strong>Git + a GitHub account</strong><span>Version control, and where your forks, issues and pull requests live.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">🌿</div><strong>Git + a GitHub account</strong><span>Version control, and where your forks, issues and pull requests live.</span></div>
 
-<div class="tool-card"><div class="tool-ic">⌨️</div><strong>GitHub CLI</strong><span>How you, and the agent, read issues and open pull requests from the terminal.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">⌨️</div><strong>GitHub CLI</strong><span>How you, and the agent, read issues and open pull requests from the terminal.</span></div>
 
-<div class="tool-card"><div class="tool-ic">🐍</div><strong>Python 3.15</strong><span>For the checks and hooks you'll add to your pack, from week 3.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">🐍</div><strong>Python 3.15</strong><span>For the checks and hooks you'll add to your pack, from week 3.</span></div>
 
-<div class="tool-card"><div class="tool-ic">🟩</div><strong>Node.js 26.13.1</strong><span>Island Hopper's stack: build, test and run the practice app.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">🟩</div><strong>Node.js 26.13.1</strong><span>Island Hopper's stack: build, test and run the practice app.</span></div>
 
-<div class="tool-card"><div class="tool-ic">📦</div><strong>APM 0.39.3</strong><span>Agent Package Manager: package your pack and install it into the app.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">📦</div><strong>APM 0.39.3</strong><span>Agent Package Manager: package your pack and install it into the app.</span></div>
 
 </div>
 <!--
-~2:00. Six tools at a glance. Say the role, not the details: the slides after this take one each, and APM gets three because it will be new to most of you.
+~2:00. Six tools, one click each. Say the role, not the details: the slides after this take one each, and APM gets three because it will be new to most of you.
 Versions matter for two of them: Node.js because the app pins it, and APM because the marketplace is tested with 0.39.3.
 -->
 
