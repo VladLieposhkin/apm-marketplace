@@ -1,0 +1,11 @@
+name: VladLieposhkin-delivery-pack
+version: 0.1.6
+description: "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs the project verify command from AGENTS.md and saves evidence."
+author: Vlad Lieposhkin
+license: MIT
+type: skill
+targets:
+  - claude
+# Only the paths listed here are published. Add any new skills or agents you create.
+includes:
+  - .apm/skills/deliver-item/
