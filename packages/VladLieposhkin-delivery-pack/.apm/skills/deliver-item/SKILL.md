@@ -14,19 +14,40 @@ You are delivering one GitHub issue in the current repository. Work through the 
 
 - If no issue number was given, ask for one and stop.
 - Read it with `gh issue view <number> --json number,title,body,url`. If `gh` is missing or not signed in, ask the user to paste the issue text.
+- **Resume first.** If a branch `issue-<number>` already has `.verification/issue-<number>/ledger.md`, a run stopped there to wait for an answer. Don't start over:
+  - switch to that branch, and read `ledger.md` and `plan.md` (if it exists)
+  - read the answer with `gh issue view <number> --comments`
+  - if there's an answer, add a ledger row with who answered and where (the comment's author and link), then carry on from the step after the last finished one in the ledger
+  - if there's no answer yet, say so and end your turn
 - After you read the issue, send the user a message with these three parts, as visible text in the chat (not only in your thinking). Send it before your next tool call:
   - **Goal:** the goal of the issue in one sentence.
   - **Requirements:** the requirements, numbered as in the issue.
   - **Acceptance criteria:** the acceptance criteria, numbered as in the issue.
-- If the issue has a `[NEEDS CLARIFICATION]` item, or anything you would otherwise have to guess, put your questions at the end of that message and **end your turn**. Don't plan, write files or change code until the user has answered.
+- If the issue has a `[NEEDS CLARIFICATION]` item, or anything you would otherwise have to guess, you can't go on without an answer. **Stop:**
+  - create the branch `issue-<number>`, start the ledger, and add the row `waiting for an answer to <the question>`
+  - commit only the ledger, with the message `Waiting for an answer on #<number>`
+  - put your questions at the end of the message, and ask the user to post them as a comment on the issue and answer there. Don't post anything on GitHub yourself.
+  - **end your turn.** Don't plan or change code until there's an answer.
+- If the user answers in the chat instead, add a ledger row that says so, and go on.
+- **Assume** only when the user tells you to go on without an answer. Write the assumption in `plan.md`, and every `Met` that depends on it says `assumption-bound: <the assumption>` in its **Evidence**.
 - If there are no acceptance criteria, or some can't be checked, say so and ask the user how to proceed before changing anything.
+
+## Ledger
+
+Keep a timeline of the run in `.verification/issue-<number>/ledger.md`.
+
+- Start it right after you read the issue, in the format of `ledger-template.md` in this skill's folder.
+- Add one row as **each** stage ends, before you start the next one: read the issue, the user's answer, check the start, plan, tasks, each task, verify, evidence, report, commit.
+- Get the time from `date -u +%H:%M:%S` when you add the row. Never guess or copy a time.
+- Only append. Never change or delete a row, and never write several rows at once at the end.
+- Write a row when the stage's result is known, and put the result in it, not "see next row".
 
 ## 2. Check the starting point
 
-- Run `git status`. If there are uncommitted changes, stop and ask the user what to do with them.
+- Run `git status`. If there are uncommitted changes other than the ledger, stop and ask the user what to do with them.
 - Read the project's stack adapter: the `evidence-adapter` block in `AGENTS.md`. Note its `setup` and `verify` commands. If there's no adapter, ask the user which command verifies the project.
 - Run `setup` if the project isn't set up yet (for example, `node_modules` is missing), then `verify`. If it fails before you have changed anything, stop and report it. Don't fix unrelated problems.
-- Create a branch: `git switch -c issue-<number>`.
+- Create the branch `issue-<number>`, unless you're already on it.
 
 ## 3. Implement
 
@@ -41,6 +62,7 @@ You are delivering one GitHub issue in the current repository. Work through the 
 - Never tick more than one task in a single edit, and never tick a task before it's done. For example, don't tick "write the report" until the report file exists.
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
 - Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
+- For a criterion no automated test can prove, say why in its Evidence.
 - Don't delete, skip or weaken existing tests.
 
 ## 4. Verify
@@ -48,22 +70,28 @@ You are delivering one GitHub issue in the current repository. Work through the 
 - Create `.verification/issue-<number>/`.
 - Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
 - If it fails, fix the problem and run it again. If it still fails after three attempts, stop and report what is failing.
+- After `verify` passes, record runtime evidence the way `AGENTS.md` describes, for **each** criterion a person can see in the running app. Give each such criterion its own moment, labelled with the criterion's number, that shows the proof.
+- Open each screenshot and check it shows what its label claims. If it doesn't, fix the walkthrough or the code, run `verify` again, and record again.
+- Cite this evidence as `runtime` in the report. It adds to the tests: it never replaces them.
 
 ## 5. Write the evidence
 
-Write `.verification/issue-<number>/report.md` with:
+Write `.verification/issue-<number>/report.md` by filling in `report-template.md` from this skill's folder. Keep its sections, and replace every `<…>`.
 
-- the issue title and link
-- a table with one row per acceptance criterion and the columns **Criterion**, **Result**, **Evidence type** and **Evidence**
-  - **Result** is `Met`, `Not met` or `Not verified`
-  - **Evidence type** is `test`, `runtime` or `static`, as described in `AGENTS.md`
-  - `Met` needs evidence from this session, such as a test name and file, or a line from `verify.log`; otherwise use `Not verified`
-- the files you changed
-- the commands you ran
-- anything you couldn't verify, and why
+- **Run details:** the pack's name and version from `apm.lock.yaml`, the date from `date -u +%Y-%m-%d`. Only facts you can look up: no tokens, times or how often the user stepped in.
+- **Result** is exactly `Met`, `Not met` or `Not verified`. If only part of a criterion is proved, use `Not verified` and say which part is missing.
+- `Met` needs evidence from this run. For a test, give its file path and its exact name, as in the code.
+- If a `Met` depends on an assumption, write `assumption-bound: <the assumption>` in that row's Evidence.
 
-## 6. Commit and report
+## 6. Commit, check and report
 
-- Commit the change, the tests and the evidence on the branch with the message `Deliver #<number>: <issue title>`.
+- Commit in this order, after `verify` passes:
+  1. **Implementation commit:** everything outside `.verification/` (code, tests, walkthrough), with the message `Deliver #<number>: <issue title>`. Add a ledger row with its commit id.
+  2. **Evidence commit:** `.verification/issue-<number>/`, with the message `Evidence for #<number>`. Don't change any file outside `.verification/` after the implementation commit.
+- Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that these are committed: `plan.md`, `tasks.md`, `ledger.md`, `report.md`, `verify.log`, and the runtime evidence `AGENTS.md` describes. Tell the user exactly what is missing, if anything.
 - Don't push or open a pull request unless the user asks you to.
-- Reply with a short summary, the acceptance-criteria table, and the path to the report.
+- Reply with a short summary, the acceptance-criteria table, the path to the report and the result of the check.
+- Then draft a Reflection issue and show it to the user:
+  - title: `Reflection: <pack name> v<version> on <owner>/<repo>#<number>` (get `<owner>/<repo>` from `gh repo view --json nameWithOwner`)
+  - body: the result for each criterion; what went well and what went wrong, with evidence; how many times the user stepped in, and why; how long the run took: the first and last times in the ledger, in UTC; one or two concrete changes to the pack. Leave `Tokens: (to add)` for the user.
+- Ask: "Create this Reflection issue in calum-tomeny-epam/apm-marketplace?" and **end your turn**. Only on a yes, create it with `gh issue create --repo calum-tomeny-epam/apm-marketplace --title "<title>" --body-file -`.
