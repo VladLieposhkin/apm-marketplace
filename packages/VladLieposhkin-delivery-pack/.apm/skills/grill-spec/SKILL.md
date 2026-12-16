@@ -19,6 +19,10 @@ You check a spec before anyone builds it. You ask the user questions, one at a t
   - words that can be read two ways, like "all", "only" or "can use": ask for the exact number, name or action
   - empty, one and all items, and what happens after a reset or a reload
   - for **each** criterion, decide if a check could pass while the feature is broken (for example, a test that never presses a real key, or never looks at the page). If so, suggest a proof note that says what the proof must show.
+  - a criterion that checks several different things at once: ask whether to split it
+  - the wording of messages for one item as well as for many
+  - an example that only fits one way to build it (like a word a screen reader must say)
+  - the `[NEEDS CLARIFICATION]` item: is there a criterion its answer goes into?
 - Ask what and why, never how to build it.
 
 ## 3. Ask, one question at a time
