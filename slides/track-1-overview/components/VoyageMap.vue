@@ -20,7 +20,7 @@ const moorings = [
 const legs = [
   { icon: "⚓", when: "Before week 1", theme: "Ready to start", line: "Tools installed, forks cloned, the app running" },
   { icon: "🏝️", when: "Week 1", theme: "First delivery", line: "Deliver a real issue on day one, then make the pack your own" },
-  { icon: "📜", when: "Week 2", theme: "The evidence contract", line: "Make every claim your pack makes provable" },
+  { icon: "📜", when: "Week 2", theme: "Spec to proof", line: "Say what done means, then prove you got there" },
   { icon: "🛡️", when: "Week 3", theme: "Guards and efficiency", line: "Rules into code, fewer tokens, issues it wasn't built for" },
   { icon: "🎉", when: "Week 4", theme: "Level up and show off", line: "A bigger improvement, a final grade and a demo" },
 ]

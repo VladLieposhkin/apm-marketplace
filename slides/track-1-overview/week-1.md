@@ -247,7 +247,7 @@ class: demo
 
 <div v-click>❓ Asks about <code>[NEEDS CLARIFICATION]</code> only because the issue says to. Its skill never says <strong>ask and wait</strong></div>
 
-<div v-click>📜 No ledger or transcript: you can't replay what it did</div>
+<div v-click>📜 No ledger: you can't see what it did, or when</div>
 
 </div>
 </div>
@@ -256,7 +256,7 @@ class: demo
 ~8:00. Switch to the Claude app and narrate the run. Point at each step as it happens, one click each on the left.
 Point out the permission prompts: read what it wants to run, approve, and say why.
 Point at the screenshots and videos in .verification/issue-1/: the skill never says "take screenshots". It says to use the evidence types AGENTS.md describes, and AGENTS.md says how to record them here. That's the two-layer split working: the pack says what, the project says how.
-Then the right column. A rehearsal run of the basic pack left no plan.md or tasks.md. It did ask about the emoji line, but only because the issue text says a good pack asks, and whether it waited depends on the run. Making the asking reliable and planning before code is this week's job. The ledger is week 2, the transcript week 3.
+Then the right column. A rehearsal run of the basic pack left no plan.md or tasks.md. It did ask about the emoji line, but only because the issue text says a good pack asks, and whether it waited depends on the run. Making the asking reliable and planning before code is this week's job. The ledger is week 2.
 If the run is slow, keep talking through the left column and come back for the result.
 -->
 
@@ -408,14 +408,14 @@ Prepare before the session: the plain-prompt branch (new session, basic pack uni
 
 <div class="vocab">
 <div v-click><strong>&lt;you&gt;</strong> Your GitHub username, so every pack has its own name.</div>
-<div v-click><strong>Your fork's <code>main</code></strong> Work there. In week 2 you open one pull request from it.</div>
+<div v-click><strong>Your fork's <code>main</code></strong> Work there. It's where others install your pack from, and where the grader reads it.</div>
 <div v-click><strong><code>NOTES.md</code></strong> Comes with the basic pack, so your copy has it. It holds your run review and change log.</div>
 <div v-click><strong>Not published</strong> Only the folders under <code>includes:</code> in <code>apm.yml</code> ship with your pack.</div>
 </div>
 
 <!--
 ~3:00. README steps 2 and 3. Use your GitHub username in the folder name, and make name in apm.yml match the folder.
-Work on your fork's main. You'll open one pull request from it in week 2, and every new version you push updates that same pull request. No pull request this week.
+Work on your fork's main, and push each version there: there's no pull request to open.
 -->
 
 ---
@@ -605,13 +605,13 @@ An automated check of your forks, then <strong>feedback</strong> on anything to 
 <div class="item">☐ What the project's <code>AGENTS.md</code> tells the agent</div>
 <div class="item">☐ What a pack adds over a plain prompt, with your control run as evidence</div>
 <div class="where mt-4"><span class="where-n">⏳</span> Not yet</div>
-<div class="item">Pull request, Reflection issue and grade: they start in week 2</div>
+<div class="item">Reflection issue: it starts in week 2, and the grade in week 4</div>
 </div>
 
 </div>
 
 <!--
-~2:00. This is what Friday's 4pm check looks for. The left column is your pack, and the automated check reads it from your forks. The right is you: it can't see that, so check yourself, and bring anything shaky to Wednesday. Nobody is graded this week: the first grade is a baseline at the end of week 2.
+~2:00. This is what Friday's 4pm check looks for. The left column is your pack, and the automated check reads it from your forks. The right is you: it can't see that, so check yourself, and bring anything shaky to Wednesday. Nobody is graded until week 4.
 -->
 
 ---

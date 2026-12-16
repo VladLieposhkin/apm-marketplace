@@ -16,13 +16,15 @@ island-hopper's `CLAUDE.md` loads `AGENTS.md` into every Claude Code session, so
 
 ### The three evidence types
 
-Every row of your criteria table names one of these:
+Every row of your criteria table names one of these. Your pack picks the type, in `plan.md` before any code, by the default rule below; a spec doesn't name it.
 
 | Type | What it proves | In island-hopper |
 | --- | --- | --- |
 | **Test** | Automated, repeatable behaviour | Vitest, React Testing Library and Playwright tests |
 | **Runtime observation** | It really works when running | Screenshots and a video of the running app, at desktop size and 320 px wide (`npm run evidence`) |
 | **Static check** | The code is well formed | Lint and type-check lines in `verify.log` |
+
+**The default rule.** A criterion about behaviour needs a test. A criterion a person can see needs a test **and** runtime evidence; a row with runtime evidence alone says why no test can do the job. A static check is enough only for criteria about the code itself. Where a spec adds a **proof note**, the evidence must show what the note asks for.
 
 ### For scripts: the block in `AGENTS.md`
 
@@ -47,18 +49,18 @@ After a run, your fork must contain this folder, committed on the delivery branc
   ledger.md          Timeline of what the agent did
   verify.log         Full output of the project's verify command
   <runtime evidence> As AGENTS.md describes (island-hopper: screenshots/ and video/)
-  transcript.md      The saved agent session
 ```
 
-The starter issue also asks for `plan.md` and `tasks.md` in the same folder. They aren't scored as required evidence, but writing them before the code is the heart of spec-driven development, and it earns the 📐 Spec Driven badge.
+Don't commit the agent session itself (a transcript from `/export`). Your fork is public, and a session holds every command's output, which can include secrets, tokens and private paths.
+
+Since week 1, your pack also writes `plan.md` and `tasks.md` in the same folder. They aren't scored as required evidence, but writing them before the code is the heart of spec-driven development, and it earns the 📐 Spec Driven badge.
 
 | File | It must contain |
 | --- | --- |
-| `report.md` | **Run details:** the issue link, branch, [implementation commit SHA](#which-commit-sha), pack name and version, agent and model, date, the toolchain versions that matter for the project (for island-hopper, Node and npm), and token use if your agent shows it (in Claude Code, `/usage`, under **Session**).<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
+| `report.md` | **Run details:** the issue link, the pack's name and version, and the date. Token use and times you stepped in go in `NOTES.md` and your Reflection issue.<br>**Criteria table:** one row per acceptance criterion, with **Result** (`Met`, `Not met` or `Not verified`), **Evidence type** (`test`, `runtime` or `static`) and **Evidence** (a test name and file, a screenshot, a recorded request, or a log line).<br>**Also:** the files changed, and what wasn't verified and why. |
 | `ledger.md` | One row per step: the time (UTC), the step, what the agent did, and the result. Append as you go, not at the end. |
 | `verify.log` | The full output of the final run of the project's `verify` command, including whether it passed. |
-| Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots and a video of the feature in the running app, at desktop size and 320 px wide. `npm run evidence` records both from a short walkthrough your pack writes (see island-hopper's `AGENTS.md`). |
-| `transcript.md` | The conversation that produced the change. In Claude Code, `/export` saves it. **Read it before you commit it:** your fork is public, and the transcript holds every command's output, so remove any secrets, tokens or private paths. |
+| Runtime evidence | What `AGENTS.md` describes as runtime evidence. For island-hopper: screenshots and a video of the feature in the running app, at desktop size and 320 px wide. `npm run evidence` records both from a short walkthrough your pack writes (see island-hopper's `AGENTS.md`). The walkthrough is code: commit it with the change, in the implementation commit, even though `AGENTS.md` says "with the evidence". |
 
 A criteria table looks like this:
 
@@ -79,9 +81,9 @@ A ledger looks like this:
 | 14:09 | Tests first | Added tests/component/Postcard.test.tsx | 5 failing, as expected |
 ```
 
-### Which commit SHA?
+### Commit order
 
-A file can't contain the SHA of the commit it's in. So commit the code and tests first, then write the report naming that **implementation commit**, and commit the evidence after it. Commits after the implementation commit should change only `.verification/`; the grader checks this.
+Commit the code and tests first: that's the **implementation commit**, the last commit that changes anything outside `.verification/`. Then commit the evidence after it, so the report and `verify.log` describe the final code. The grader checks that the code doesn't change after the evidence.
 
 ### Required rules
 
@@ -108,7 +110,7 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 | 5. Implement | Make the smallest change that makes the tests pass. |
 | 6. Verify | Run the project's `verify` command and capture the runtime evidence `AGENTS.md` describes. |
 | 7. Self-review | Read your own diff. Is anything out of scope? Were any tests weakened? |
-| 8. Evidence | Commit the code and tests. Write the report, naming that implementation commit, then commit the evidence folder and check it's all there. |
+| 8. Evidence | Commit the code and tests. Write the report, then commit the evidence folder and check it's all there. |
 | 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
 ## Stretch goals
@@ -117,7 +119,7 @@ All optional. Each one is a small addition to your pack, and most are things pro
 
 ### 🧩 Build it better
 
-- **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`.
+- **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`. It earns 🧩 Modular. `/grill-spec` doesn't count, because it isn't part of the delivery.
 - **Add a reviewer agent.** A second agent reads only the diff and the report, and challenges every claim.
 - **Try it on another repository.** Write an `AGENTS.md` for another repository you know, such as a small backend or a client project, and see whether your pack delivers an issue there without changes.
 - **Add human checkpoints.** Pause for approval after the plan, and again before anything leaves the machine.
@@ -137,6 +139,7 @@ All optional. Each one is a small addition to your pack, and most are things pro
 Make the screenshots and video easy to check. island-hopper's `npm run evidence` does the recording; these goals are about your pack using it well.
 
 - **Label the evidence.** Have your walkthrough call `caption('Criterion 4: copy the postcard')` before each step, and `highlight()` on the element being proved. Name each shot after its criterion, such as `c4-copied`, so the criteria table and the files match at a glance.
+- **Add a voiceover.** The recorder makes silent videos. Have your pack turn each caption into speech with a text-to-speech tool and add it to the video with `ffmpeg`, or record the narration yourself. It describes the feature criterion by criterion, in step with what's on screen, and never claims more than the video shows (the 🎙️ Narrated badge).
 - **Keyboard-only walkthrough.** Record a second walkthrough that uses only `Tab`, `Enter` and `Space`, so the video shows the feature working without a mouse, with visible focus.
 - **Before and after.** Capture the same screen on `main` and on your branch, so a reviewer sees exactly what changed.
 - **An evidence gallery.** Write `.verification/issue-<n>/index.html`: one section per criterion with its result, its screenshots and its video. A reviewer opens one file instead of a folder.
@@ -151,7 +154,7 @@ Make the screenshots and video easy to check. island-hopper's `npm run evidence`
 
 ### 🪙 Spend tokens wisely
 
-- **Measure.** Record the token counts from `/usage` (under **Session**) in every report, and compare across versions.
+- **Measure.** Record the token counts from `/usage` (under **Session**) for every run in `NOTES.md`, and compare across versions.
 - **Right model, right job.** Use a small model in a subagent for summarising and formatting, and a larger one for planning and tricky code.
 - **Read less, print less.** Search instead of opening whole files, and send long command output to a log file.
 - **Keep skills lean.** Short `SKILL.md`, with reference material in separate files loaded only when needed.
@@ -205,15 +208,15 @@ Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 
 For example: `Reflection: alice-delivery-pack v0.2.0 on alice/island-hopper#3`.
 
-Use the [Reflection issue form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or have your pack create it, after showing you the text and asking first:
+Your pack creates it, after showing you the text and asking first. Don't raise it by hand. There's no file to keep: the text goes straight into the issue.
 
 ```sh
 gh issue create --repo calum-tomeny-epam/apm-marketplace \
   --title "Reflection: alice-delivery-pack v0.2.0 on alice/island-hopper#3" \
-  --body-file .verification/issue-3/reflection.md
+  --body "<the text you approved>"
 ```
 
-A good reflection covers:
+A Reflection is the run's suggestion for how the pack could be improved, based on what happened. A good one covers:
 
 - the result for each acceptance criterion
 - what went well and what went wrong, with evidence

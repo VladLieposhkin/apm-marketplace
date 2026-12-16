@@ -36,8 +36,8 @@ Then start Claude Code and run `/deliver-item <issue-number>`.
 
 It's basic on purpose, and it does **not** meet all the [required evidence](../../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave). It writes `report.md` and `verify.log`, but:
 
-- the report has no run details (commit, pack version, agent, model)
-- there's no ledger, runtime evidence (screenshots and video) or transcript
+- the report has no run details beyond the issue link (pack name and version, date)
+- there's no ledger or runtime evidence (screenshots and video)
 - it doesn't check that the evidence was committed
 - it doesn't raise a Reflection issue
 

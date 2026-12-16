@@ -170,7 +170,7 @@ An automated check of your forks against the week's checkpoint, then feedback on
 
 </div>
 
-<div class="note">Between sessions you work in your own forks. Your branches, reflections and pull requests are how we see progress.</div>
+<div class="note">Between sessions you work in your own forks. Your branches, packs and reflections are how we see progress.</div>
 
 <!--
 ~1:30. Monday sets direction, Wednesday unblocks, Friday checks. Wednesday is optional: join if you're stuck, confused or want to talk. Friday's check runs at 4pm on whatever is pushed, so push before then. Between sessions people work on their own forks at their own pace within the week.
@@ -186,9 +186,9 @@ An automated check of your forks against the week's checkpoint, then feedback on
 | Week | Checked on Friday |
 | --- | --- |
 | 🏝️ 1 | Your own pack has delivered your issue |
-| 📜 2 | Typed evidence for every criterion · **baseline grade** |
+| 📜 2 | Typed evidence for every criterion · **baseline run** |
 | 🛡️ 3 | Before/after numbers, eval results, the mystery issue |
-| 🎉 4 | **Final grade** and your demo |
+| 🎉 4 | **Your grade** and your demo |
 
 </div>
 <div class="checks">

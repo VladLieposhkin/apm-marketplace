@@ -125,7 +125,7 @@ The terminal version is still needed: the checklist checks claude --version, and
 Package managers work too: winget install Anthropic.ClaudeCode, or brew install --cask claude-code.
 The one paid tool. Pro is plenty for the course. Sign-in is a browser flow, nothing to paste.
 claude doctor prints install and settings diagnostics without starting a session; it's the first thing to run if something's odd.
-Useful commands you'll meet in week 1: /help, and /export to save a transcript as evidence.
+Useful commands you'll meet in week 1: /help, and /usage for the session's token count.
 -->
 
 ---
@@ -141,7 +141,7 @@ Useful commands you'll meet in week 1: /help, and /export to save a transcript a
 
 <div class="label">Why you need it</div>
 
-You'll fork two repositories, deliver each issue on its own branch, commit the evidence, and open pull requests. The grader reads your forks.
+You'll fork two repositories, deliver each issue on its own branch, and commit the evidence. The grader reads your forks.
 
 <div class="label">You need</div>
 
@@ -164,7 +164,7 @@ A free **GitHub account**: <code>github.com/signup</code>. Your forks are public
 
 <!--
 ~3:00. Many of you have Git already: check the version and move on. Git for Windows also installs Git Bash, which Claude Code uses on Windows.
-Use whichever GitHub account you like. The important bit is that forks are public: anything you commit, including transcripts in week 2, is visible. We'll talk about scrubbing transcripts then.
+Use whichever GitHub account you like. The important bit is that forks are public: anything you commit, including your evidence, is visible. Never commit a token or a password.
 -->
 
 ---

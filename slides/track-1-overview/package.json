@@ -6,10 +6,12 @@
     "dev": "slidev --open",
     "dev:kickoff": "slidev kickoff.md --open",
     "dev:week-1": "slidev week-1.md --open",
+    "dev:week-2": "slidev week-2.md --open",
     "build": "slidev build",
     "export": "slidev export",
     "export:kickoff": "slidev export kickoff.md --output kickoff-export.pdf",
-    "export:week-1": "slidev export week-1.md --output week-1-export.pdf"
+    "export:week-1": "slidev export week-1.md --output week-1-export.pdf",
+    "export:week-2": "slidev export week-2.md --output week-2-export.pdf"
   },
   "devDependencies": {
     "@slidev/cli": "^53.2.1",

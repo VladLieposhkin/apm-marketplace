@@ -15,7 +15,7 @@ The conversation grows as the agent works, so a huge file read early on keeps co
 You can't improve what you don't measure.
 
 - In Claude Code, run **`/usage`** and look under the **Session** heading for the session's token use, by model. If you're on a Pro or Max subscription, the cost figure there doesn't apply to you, but the token counts still do: compare those.
-- Record it in your `report.md` run details and in your Reflection issue.
+- Record it in your `NOTES.md` and in your Reflection issue.
 - Compare versions of your pack on the same issue. Did v0.3.0 use fewer tokens than v0.2.0 for the same result?
 
 ## Choose the right model for each job

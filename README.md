@@ -94,7 +94,7 @@ Never merge a delivery branch into `main`. Every run starts from the same `main`
 
 ## Step 2: Make your own pack
 
-1. **Fork this repository** and clone your fork next to your island-hopper fork. Work on your fork's `main`: it's the branch your pull request comes from (step 6).
+1. **Fork this repository** and clone your fork next to your island-hopper fork. Work on your fork's `main`: it's where your pack is shared from (step 6).
 2. **Copy the basic pack** as your starting point, using your GitHub username:
 
    ```sh
@@ -103,7 +103,7 @@ Never merge a delivery branch into `main`. Every run starts from the same `main`
 
 3. **Edit `packages/<github-user>-delivery-pack/apm.yml`**: change `name` to match the folder, and set `version` to `0.1.0`, `description` and `author`.
 
-Don't edit the root `apm.yml` or `.claude-plugin/marketplace.json`. Maintainers list everyone's pack there at the end of the course (step 6), so people's pull requests don't conflict with each other.
+Don't edit the root `apm.yml` or `.claude-plugin/marketplace.json`. Maintainers list everyone's pack there at the end of the course (step 6), so packs don't conflict with each other.
 
 ## Step 3: Install it while you work on it
 
@@ -115,7 +115,7 @@ apm install ../apm-marketplace/packages/<github-user>-delivery-pack --target cla
 
 After you edit the pack, run the same command again to pick up the changes. Then start a new Claude Code session, so it loads the new version.
 
-**Trying a partner's pack** (week 3): their pack isn't in the marketplace yet, so install it from their fork. Both packs provide `/deliver-item`, so use a second clone of your island-hopper fork and keep your own setup untouched. From the folder that holds both your forks:
+**Trying someone else's pack** (optional): their pack isn't in the marketplace yet, so install it from their fork. Both packs provide `/deliver-item`, so use a second clone of your island-hopper fork and keep your own setup untouched. From the folder that holds both your forks:
 
 ```sh
 git clone https://github.com/<their-github-user>/apm-marketplace partner-marketplace
@@ -141,7 +141,7 @@ git push -u origin issue-<issue-number>
 
 **[Improving your pack](docs/improving-your-pack.md)** has two parts:
 
-- **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, runtime evidence such as screenshots and a video, and the session transcript), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
+- **Required:** the evidence every pack must leave behind (a report with run details and typed evidence for every criterion, a ledger, the `verify` log, and runtime evidence such as screenshots and a video), plus a few honesty rules. The basic pack only does some of this, so closing that gap is your first job.
 - **Stretch goals:** optional extras grouped by theme, from testing like a pro to giving your pack a personality.
 
 Your pack says what to do and what proof to leave; island-hopper's `AGENTS.md`, which is loaded into every session, says how to do it there ([more](docs/improving-your-pack.md#your-pack-and-the-projects-agentsmd)).
@@ -150,21 +150,19 @@ When you make a new version, bump `version` in your pack's own `apm.yml`.
 
 ## Step 5: Reflect
 
-After each real run, raise a **Reflection** issue in this repository. Use this title format so reflections are easy to find and compare:
+After each real run, your pack raises a **Reflection** issue in this repository. It uses this title format so reflections are easy to find and compare:
 
 ```text
 Reflection: <pack-name> v<version> on <github-user>/island-hopper#<issue-number>
 ```
 
-Use the [Reflection form](https://github.com/calum-tomeny-epam/apm-marketplace/issues/new?template=reflection.yml), or teach your pack to draft and create it for you (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
+Your pack drafts it, shows you the text, and creates it with `gh issue create` when you say yes. Don't raise it by hand: teaching your pack to do it is part of the job (see [Improving your pack](docs/improving-your-pack.md#reflection-issues)).
 
 ## Step 6: Share your pack
 
-Open **one** pull request from your fork's `main` into this repository's `main`. It changes **only your pack folder**. CI checks that every pack installs and provides `/deliver-item`.
+Push each version of your pack to your fork's `main`, changing **only your pack folder**. That's how you share it: others install it from there (step 3), and the grader reads it there (step 7). Don't open a pull request.
 
-Open it as soon as your pack has had one real run (week 2 in the [curriculum](docs/curriculum.md)), and keep it open for the rest of the course. Each new version you push to your fork's `main` updates the same pull request, and CI runs again. When you push a new version, update the version in the pull request description too. During the course, others install your pack from your fork (step 3).
-
-At the end of the course, maintainers merge the pull requests and add every finished pack to the marketplace in one go. After that, anyone can install it by name:
+At the end of the course, maintainers copy every finished pack from its fork into this repository and add them all to the marketplace in one go. After that, anyone can install it by name:
 
 ```sh
 apm marketplace update apm-marketplace
@@ -174,25 +172,26 @@ apm install <github-user>-delivery-pack@apm-marketplace --target claude
 <details>
 <summary>For maintainers: listing the packs at the end of the course</summary>
 
-Merge the pack pull requests. Then, on an up-to-date `main`, register each new pack, or update an existing pack's version, then regenerate the catalogue and commit both files in one commit:
+On an up-to-date `main`, copy in each finished pack from its owner's fork. Then register each new pack, or update an existing pack's version, regenerate the catalogue, and commit it all in one commit:
 
 ```sh
+git fetch https://github.com/<owner>/apm-marketplace main && git checkout FETCH_HEAD -- packages/<pack>   # each pack
 apm marketplace package add ./packages/<pack> --name <pack> --version <version> --no-verify   # new pack
 apm marketplace package set <pack> --version <version>                                        # new version
 apm pack --offline
-git add apm.yml .claude-plugin/marketplace.json
+git add packages apm.yml .claude-plugin/marketplace.json
 git commit -m "List the course's packs in the marketplace"
 ```
 
-Run the `add` or `set` line once per pack before `apm pack`. Packs that aren't listed or merged yet still work in the course: CI installs them from their folders in the pull request, and the grader checks the pull request out.
+Run the `fetch` and `add` or `set` lines once per pack before `apm pack`, and check each pack's folder before you commit it: CI then checks every pack installs and provides `/deliver-item`. Packs that aren't listed yet still work in the course: participants install them from each other's forks, and the grader reads them from the fork's `main`.
 
 </details>
 
 ## Step 7: Get graded
 
-Ask a maintainer for a grade, giving your pack name, its version, the link to your pull request, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
+Push your pack to your fork's `main`, then ask a maintainer for a grade, giving your pack name, its version, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It reads your pack from your fork's `main`, checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
 
-See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again: push it to your pull request first.
+See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again: push it to your fork's `main` first.
 
 ## Repository layout
 
@@ -208,7 +207,7 @@ tests/                             Tests for the evidence hook, run by CI
 grades/                            One grade file per graded pack version
 LEADERBOARD.md                     Generated from grades/
 .claude/skills/grade-pack/         The maintainers' grading skill and rubric
-.github/                           CI, pull request and reflection templates
+.github/                           CI and the reflection template
 ```
 
 ## A word on safety

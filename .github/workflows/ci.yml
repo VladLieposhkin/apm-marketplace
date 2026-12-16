@@ -55,8 +55,8 @@ jobs:
             echo "::group::$pack"
             consumer="$RUNNER_TEMP/consumer-$pack"
             mkdir -p "$consumer" && cd "$consumer" && git init -q
-            # Listed packs install through the marketplace. A participant's pull request adds only
-            # the pack folder (maintainers list it after merging), so a new pack installs from its folder.
+            # Listed packs install through the marketplace. A pack copied in before it's listed
+            # installs from its folder.
             if grep -qE "^[[:space:]]*- name: $pack[[:space:]]*$" "$GITHUB_WORKSPACE/apm.yml"; then
               apm install "$pack@local" --target claude
             else

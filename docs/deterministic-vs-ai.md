@@ -77,7 +77,6 @@ Gotchas we found while testing:
 - **Start the script path with `./`** (`python ./scripts/check_evidence.py`). With the `./`, APM copies the script and rewrites the path to `${CLAUDE_PROJECT_DIR}/.claude/hooks/...`. Without it, the hook is installed but points at a script that doesn't exist.
 - **Let the agent stop to ask.** A `Stop` hook runs every time the agent ends its turn, including when it stops to ask the `[NEEDS CLARIFICATION]` question or waits for you to approve its plan. Block it then, and it carries on and guesses. The example only checks once `.verification/issue-<n>/report.md` exists, which means the agent has reached the evidence stage.
 - **Avoid endless loops.** Claude Code tells a `Stop` hook when the agent has already been sent back once (`stop_hook_active`). The example warns instead of blocking a second time.
-- **The transcript can't be checked by the hook.** A person saves it with `/export` after the run, so the example leaves it out.
 - **`python` or `python3`?** Windows usually has `python`; macOS and Linux usually have `python3`. Pick one and say which in your README.
 - Some setups ask the user to approve a pack before its hooks run (`apm approve`).
 

@@ -72,7 +72,7 @@ def main():
 
     message = "Required evidence is missing or not committed:\n"
     message += "\n".join(f"- {path}" for path in missing)
-    message += "\nCreate and commit it before finishing. (The person saves transcript.md with /export.)"
+    message += "\nCreate and commit it before finishing."
     print(message, file=sys.stderr)
     return 0 if event.get("stop_hook_active") else 2
 
