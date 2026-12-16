@@ -62,6 +62,9 @@ Tokens: 313,069 in total (output: 5,829), counted from the session log · Time: 
 | 0.1.5 | Added to step 3: after `plan.md`, write `tasks.md` as a short ordered checklist (`- [ ]`), and tick each task (`- [x]`) when it's done, before starting the next one. | `tasks.md` appears right after `plan.md`. The agent edits it several times during the run, ticking tasks one by one, not all at the end. | Partly. `plan.md` and `tasks.md` were written together at 13:05:39, before any code (code from 13:05:46). It ticked task 1 straight away, then tasks 2–4 together, then all the rest with one command. It ticked "Run verify and write report" before it wrote the report. This run meets block D's "Done when": it asked and waited, wrote the plan and tasks before code, and delivered (`verify` passes). No screenshots this time (0.1.4 had them). Tokens: 693,506. Times I stepped in: 1 (my answer). |
 | 0.1.6 | Reworded the ticking rule: work through `tasks.md` one task at a time and tick only that task when it's done. Never tick more than one task in a single edit, and never tick a task before it's done (e.g. "write the report" only after the report file exists). | Each tick is a separate edit, right after its task. No edit ticks several tasks, and "write the report" is ticked after `report.md` exists. | It didn't work, and it was worse than 0.1.5. No ticks while it wrote the code and tests. Then it used a trick: tick all tasks with one command, then untick tasks 9–10. So 8 tasks were ticked in one edit. Then it ticked "Write report.md and commit" before it wrote the report. Two wordings didn't work, so I think words can't make the agent tick one task at a time. I'll try a hook for this in week 3. The rest was fine: it asked and waited, wrote `plan.md` and `tasks.md` before code, recorded screenshots and video, and `verify` passes. Tokens: 640,719. Times I stepped in: 1 (my answer). |
 | 0.1.7 (planned, from block E) | Rule 1 from section E: give runtime evidence (as `AGENTS.md` describes) to every criterion about what the user sees or does in the running app, and record it before the report. | Every run has screenshots and video, not only some runs. | Not run yet. |
+| 0.2.0 | Added a second skill, `/grill-spec` (v1), and listed it in `includes:`. Its rules for how it works are complete: one question, then end the turn; show the updated spec; edit the issue, add the `grilled` label and a comment only on my yes. Its "what to look for" part is short on purpose (3 lines), to see what it finds by itself. | On spec #2 it asks one question at a time, never about how to build it, and edits the issue only after my yes. It finds some of the gaps I left on purpose (counts, order, My Trip and the map, the status message, criterion 4, proof notes for criteria 2 and 4, Reset trip), but not all. | Partly. The rules for how it works all worked: one question per turn, it showed the whole spec and what changed, then asked and stopped. It asked 3 questions and found and covered 3 gaps in the spec (the status message, how the chosen option looks, My Trip and the map). But it never checked the criteria that were already written (for example, criterion 4 "can use" stayed the same, and there are no proof notes). Before asking, it read only `App.tsx` and part of the data file. It also added two things I didn't say: `role="status"` and "The counts are the real numbers". Tokens: 236,506. Time: 5.5 minutes. Times I stepped in: 0 (3 answers). |
+| 0.2.1 | `/grill-spec`: read every file the spec talks about, in full, and their tests. Check every acceptance criterion one by one: words that can be read two ways ("all", "only", "can use"), empty, one and all items, reset and reload, and a check that could pass while the feature is broken (then suggest a proof note). Don't stop until every criterion is checked. Use only my words, with no technical names I didn't use. | More questions, including about the criteria that were already written: criterion 4 gets clearer, criteria 2 and 4 get proof notes, and "all" or "only" get exact numbers or names. No words in the spec that I didn't say. | Mostly. It asked 7 questions (before: 3) and read the list, card and data files in full, but not the tests. New: criterion 4 now says what "use" means, criterion 2 covers all four categories with exact destinations and a proof note, Reset trip keeps the filter, and two things I hadn't thought of: choosing the same option again announces nothing, and the page announces nothing on opening. It used my words (no `role="status"` this time), but added "add or remove stops" to criterion 6, and criterion 5's Given is odd. Missed: a proof note for criterion 4 (a real Tab key), and how a screen reader says which option is chosen. Tokens: 413,353. Time: 7 minutes. Times I stepped in: 0 (7 answers). |
+| 0.2.2 | `/grill-spec`: decide for **each** criterion if a check could pass while the feature is broken (for example, a test that never presses a real key, or never looks at the page), and if so suggest a proof note. | A proof note for criterion 4 (real Tab, Enter and Space), as well as for criterion 2. This is the final grill run: I say yes, and it edits issue #2, adds the `grilled` label and the comment. | It worked. It read the tests this time, asked 7 questions, and suggested proof notes by itself at the end, including real Tab, Enter and Space for criterion 4. I changed its proof notes in my answer (no "screenshot", and "in a real browser, not a filter function alone"). It missed two things it found in the 0.2.1 run (Reset trip, and All chosen on opening), so the same skill finds different gaps in different runs. I added them, and one more category check, before I said yes. Then it updated issue #2, added the `grilled` label and the comment. Small mistake: the comment says every question changed the spec, but the reload question didn't. Tokens: 567,916. Time: 6.5 minutes. Times I stepped in: 1 (the three fixes before yes). |
 
 ## E. Run it twice
 
@@ -73,3 +76,35 @@ Tokens: 313,069 in total (output: 5,829), counted from the session log · Time: 
   - **Rule 1 (0.1.7):** "In `plan.md`, give runtime evidence (as `AGENTS.md` describes) to every criterion about what the user sees or does in the running app. Record it before you write the report."
   - **Rule 2 (0.1.8):** "In every **Proved by** cell, write the test file path and the exact test name, as it will be in the code. After you write the tests, check that every test named in `plan.md` exists with that exact name. If one doesn't, fix the plan or the test before you go on."
   - Numbers: run 1 used 640,719 tokens, run 2 used 889,017 tokens (both about 2–2.5 minutes, 1 time I stepped in). So the same version can use about 40% more tokens. A smaller difference between two versions may mean nothing.
+
+## 2A. My spec
+
+- Spec: https://github.com/VladLieposhkin/island-hopper/issues/2
+- The grill's best question, and what it changed: "Criterion 4 says 'I can use the filter'… which of these do you mean?" It turned a vague criterion into exact keys (Tab, then Enter or Space), what a screen reader says, and 320 px with no sideways scrolling, and later it got a proof note: real keys in a real browser, not `focus()`.
+- What I fixed in `/grill-spec` after the first try: v1 asked only 3 questions, read only `App.tsx`, never checked the criteria already written, and added words I didn't say (`role="status"`). In 0.2.1 I told it to read every file in full, check every criterion one by one, not stop early, and use only my words. In 0.2.2 I told it to decide for each criterion if a check could pass while the feature is broken.
+- The criterion that was hardest to make provable, and how I rewrote it: criterion 2, "only coast destinations are shown". A test of a filter function could pass while the page shows every card, and "only" doesn't say which ones. Now it lists the exact names for every category, and the proof note says: check the list on the page, in a real browser, not a filter function alone.
+
+## 2B. The gap
+
+- What my week 1 run was missing, or had wrong, against the Required table:
+- What my pack asked and guessed on its first run of my spec:
+- What happened when it resumed in a new session, and anything it redid or lost:
+
+*(Add a change-log row in section D for each change.)*
+
+## 2C. Runtime evidence
+
+- The example video's length before my fix: · after:
+- What I changed in the recorder:
+- One thing my feature's video showed that the tests didn't, or the other way round:
+
+## 2D. Baseline and ship
+
+Version:
+
+| Tokens (`/usage`, both sessions) | Time | Times I stepped in |
+| --- | --- | --- |
+|  |  |  |
+
+- What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
+- What I changed in my spec after the run, and why:
