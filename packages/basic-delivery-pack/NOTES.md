@@ -1,6 +1,6 @@
 # Notes: `<github-user>-delivery-pack`
 
-<!-- Your notes: one section per block for weeks 1 and 2, and one for week 3's bottle. It comes with the basic pack, so your copy has it too. It isn't published with your pack. -->
+<!-- Your notes: one section per block, weeks 1 to 3. It comes with the basic pack, so your copy has it too. It isn't published with your pack. -->
 
 ## A. The basic pack's run
 
@@ -67,9 +67,34 @@ Version:
 - What did the proof cost, compared with `own-pack-run-1`? Is the gap bigger than the drift between your two week 1 runs?
 - What I changed in my spec after the run, and why:
 
-## 3. The bottle
+## 3A. The bottle
 
-- The spec on my board: *(link)* · Question asked: · Answered by:
+- The spec on my board: *(link)* · Its author:
+- The grill's best question, and the author's answer:
 - What went wrong on a spec my pack wasn't tuned for?
 - What my audit of my spec's delivery found, and the break I tried:
-- What my spec's auditor found in my delivery:
+- What my spec's auditor found in my delivery, and what I changed in my pack:
+
+## 3B. Split and lock
+
+- What the test designer's tests checked that my week 2 tests didn't, or missed:
+- What happened when I tried to edit a locked test:
+
+## 3C. Headless
+
+Version:
+
+| Run | Tokens (`run.json`) | Time | Turns | Cost |
+| --- | --- | --- | --- | --- |
+| Week 2 baseline (2D) |  |  |  |  |
+| Headless run 1 |  |  |  |  |
+| Headless run 2 |  |  |  |  |
+
+- Is the gap from the baseline bigger than the gap between my two headless runs?
+- What I allowed in `--allowedTools`, and why:
+- Anything the run tried that wasn't allowed:
+
+## 3D. Grill eval
+
+- What the eval caught that one run wouldn't have:
+- My new task, and its grader:

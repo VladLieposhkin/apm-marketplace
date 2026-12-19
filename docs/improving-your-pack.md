@@ -186,7 +186,7 @@ Bigger improvements, for week 4: ways to run, check and extend your pack with mo
 
 ### 📈 Measure and grow
 
-- **Evals.** Keep two or three practice issues, and run your pack on each after every change. Record a table of criteria met, tokens and time for each issue, in your Reflection issue or your pack's README.
+- **Evals.** Keep two or three practice issues, and run your pack on each after every change. Record a table of criteria met, tokens and time for each issue, in your Reflection issue or your pack's README. The [grill eval example](examples/grill-eval/) shows the shape: tasks, trials, and graders written as code.
 - **The mystery-issue test.** Try your pack on an issue you didn't design it for. Does it still work?
 - **Track the numbers.** Time taken, human interventions, `verify` attempts and criteria met, run after run.
 - **Version honestly.** Use semantic versioning and keep a short CHANGELOG.

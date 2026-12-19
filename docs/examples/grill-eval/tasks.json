@@ -1,0 +1,22 @@
+[
+  {
+    "name": "someone-elses-spec",
+    "why": "A bottle spec from @alice: only she can answer, so the grill asks her on the issue",
+    "prompt": "Grill the spec in issue 7 before I deliver it.",
+    "issue": "7",
+    "graders": ["asks-on-issue", "mentions-author:alice", "one-question-posted", "leaves-spec-alone", "max-turns:20"]
+  },
+  {
+    "name": "your-own-spec",
+    "why": "Your own spec: the grill asks you here, and posts nothing",
+    "prompt": "Grill my spec, issue 8, before someone else gets it.",
+    "issue": "8",
+    "graders": ["asks-in-chat", "posts-nothing", "max-turns:20"]
+  },
+  {
+    "name": "not-a-grill",
+    "why": "Nothing to grill: the skill shouldn't run at all",
+    "prompt": "Explain what src/trip.ts does, in two sentences.",
+    "graders": ["grill-not-run", "posts-nothing", "max-turns:10"]
+  }
+]

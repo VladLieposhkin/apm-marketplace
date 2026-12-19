@@ -1,0 +1,15 @@
+{
+  "you": "bob",
+  "issues": {
+    "7": {
+      "title": "Spec: Confirm before Reset trip",
+      "author": "calum-tomeny-epam",
+      "body": "> **Spec author: @alice** · copied from alice/island-hopper#4 by the bottle draw.\n> You deliver it; @alice is its product owner this week. Ask your questions on this issue, mentioning @alice. Don't edit the spec.\n\n<!-- bottle-draw: from alice/island-hopper#4 -->\n\n# Spec: Confirm before Reset trip\n\n## Why\nOne click on **Reset trip** loses a whole trip, with no way back.\n\n## User story\nAs an explorer, I want to confirm before my trip is reset, so a slip doesn't lose it.\n\n## Example\nI have three stops. I press **Reset trip**, then **Keep my trip**: the three stops are still there.\n\n## Functional requirements\n- **FR-1** **Reset trip** asks for confirmation before it clears the trip.\n- **FR-2** Cancelling leaves the trip exactly as it was.\n\n## Acceptance criteria\n1. **Given** a trip with stops, **when** I press **Reset trip**, **then** I'm asked to confirm.\n2. **Given** the question, **when** I press **Keep my trip**, **then** the trip is unchanged.\n3. **Given** the question, **when** I confirm, **then** the trip is empty.\n4. The confirmation looks good on a phone.\n\n## Edge cases\n- An empty trip.\n\n## [NEEDS CLARIFICATION]\nShould the question also appear when the trip has only one stop?\n\n## Out of scope\n- Undo after a reset."
+    },
+    "8": {
+      "title": "Spec: Total ferry time in My Trip",
+      "author": "bob",
+      "body": "# Spec: Total ferry time in My Trip\n\n## Why\nExplorers can't see how long their trip takes on the water.\n\n## User story\nAs an explorer, I want to see my trip's total ferry time, so I can plan my days.\n\n## Example\nStops with 40 and 25 minutes of ferry: My Trip shows **Total ferry time: 1 h 5 min**.\n\n## Functional requirements\n- **FR-1** My Trip shows the total ferry time of the trip.\n\n## Acceptance criteria\n1. **Given** a trip with stops, **when** I open My Trip, **then** I see the total ferry time.\n2. **Given** I remove a stop, **when** My Trip updates, **then** the total changes too.\n3. The total is shown quickly.\n\n## Edge cases\n- One stop.\n\n## [NEEDS CLARIFICATION]\nShould times over 24 hours show days?\n\n## Out of scope\n- Waiting time between ferries."
+    }
+  }
+}
