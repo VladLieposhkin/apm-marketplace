@@ -745,16 +745,19 @@ class: demo
 <div>
 
 <div class="prompt-box">
-<div class="prompt-title">docs/examples/grill-eval</div>
-<code>python run_eval.py --variants before after --trials 3</code>
+<div class="prompt-title">From the apm-marketplace folder</div>
+<code>python docs/examples/grill-eval/run_eval.py --variants before after --trials 3</code>
 </div>
 
-<div class="small">18 runs, four at a time, on Sonnet: about three minutes. Each one is <code>claude -p</code> in its own temporary folder.</div>
+<div class="small">3 tasks × 2 variants × 3 trials = 18 runs, four at a time, on Sonnet: about three minutes.</div>
 
-<div class="compare mt-4">
-<div v-click>While it runs: open one run's <code>stream.jsonl</code> and <code>gh-log.jsonl</code></div>
-<div v-click><strong>Read the table top-down:</strong> did the change work, did it break anything, what does it cost?</div>
-<div v-click>Then <code>--variants none after</code>: how much is the skill, and how much is the model?</div>
+<div class="label mt-2">What <code>run_eval.py</code> does for each run</div>
+
+<div class="stages compact-steps">
+<div class="stage now" v-click="1"><span class="sn">1</span><div><strong>A fresh folder</strong> A temp copy of the fixture repo, plus that variant's grill skill. <code>none</code> gets no skill</div></div>
+<div class="stage now" v-click="2"><span class="sn">2</span><div><strong>A fake <code>gh</code></strong> First on the PATH: it serves the fixture issues and logs every comment and edit to <code>gh-log.jsonl</code></div></div>
+<div class="stage now" v-click="3"><span class="sn">3</span><div><strong>Headless <code>claude -p</code></strong> The task's prompt, no permission prompts, only <code>gh</code>, read tools and <code>Skill</code>. Every event goes to <code>stream.jsonl</code></div></div>
+<div class="stage now" v-click="4"><span class="sn">4</span><div><strong>Grade, then the table</strong> The code graders read those two files. Each cell is passes out of trials; the files stay in <code>results/&lt;time&gt;/</code></div></div>
 </div>
 
 </div>
@@ -768,17 +771,23 @@ class: demo
 | your-own-spec | ✓ 3/3 | ✓ 3/3 |
 | not-a-grill | ✓ 3/3 | ✓ 3/3 |
 | *Tokens per run* | … | … |
-| *Turns per run* | … | … |
 
-<div class="small">Failed checks are listed under the table, with the grader and what it saw.</div>
+<div class="small">Then turns, seconds and cost per run, and each failed check with what its grader saw.</div>
+
+<div class="compare mt-2">
+<div v-click="5">While it runs: open one run's <code>stream.jsonl</code> and <code>gh-log.jsonl</code></div>
+<div v-click="6"><strong>Read the table top-down:</strong> did the change work, did it break anything, what does it cost?</div>
+<div v-click="7">Then <code>--variants none after</code>: how much is the skill, and how much is the model?</div>
+</div>
 
 </div>
 </div>
 
 <!--
 ~4:00. Start it at the top of the slide, so it finishes while you talk. Sign in first: claude auth status.
+Clicks 1–4 walk one run through run_eval.py while the 18 run: the folder, the fake gh, the headless call, then the grading. Slide 19 named the parts; this is the order they happen in. Then clicks 5–7 are what to do with the output.
 If a trial of "after" fails, that's the best outcome for teaching: open its gh-log and stream, and find why. Is it the skill, or noise? Three trials is the smallest number where you can tell.
-If anything goes wrong live, re-grade a saved run instead: python run_eval.py --grade results/<time>.
+If anything goes wrong live, re-grade a saved run instead: python docs/examples/grill-eval/run_eval.py --grade docs/examples/grill-eval/results/<time>. Results always land in docs/examples/grill-eval/results/, wherever you run it from.
 -->
 
 ---

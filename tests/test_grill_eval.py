@@ -9,6 +9,7 @@ import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from unittest import mock
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent / "docs" / "examples" / "grill-eval"
@@ -130,6 +131,74 @@ class FakeGh(unittest.TestCase):
                 del os.environ["FAKE_GH_LOG"]
         self.assertEqual([(e["action"], e["issue"]) for e in entries], [("comment", "7"), ("edit", "8")])
         self.assertEqual(entries[0]["body"], "@alice why?")
+
+
+class RemoveTree(unittest.TestCase):
+    """On Windows a run's folder can stay open for a moment after claude exits."""
+
+    def test_retries_a_folder_that_is_briefly_in_use(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "workspace"
+            target.mkdir()
+            real = ev.shutil.rmtree
+            calls = []
+
+            def flaky(path, *args, **kwargs):
+                calls.append(path)
+                if len(calls) < 3:
+                    raise PermissionError(32, "being used by another process")
+                return real(path, *args, **kwargs)
+
+            with mock.patch.object(ev.shutil, "rmtree", side_effect=flaky):
+                self.assertTrue(ev.remove_tree(target, wait=0))
+            self.assertFalse(target.exists())
+            self.assertEqual(len(calls), 3)
+
+    def test_a_folder_that_stays_in_use_is_left_without_an_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "workspace"
+            target.mkdir()
+
+            def locked(path, *args, **kwargs):
+                if not kwargs.get("ignore_errors"):
+                    raise PermissionError(32, "being used by another process")
+
+            with mock.patch.object(ev.shutil, "rmtree", side_effect=locked):
+                self.assertFalse(ev.remove_tree(target, tries=2, wait=0))
+            self.assertTrue(target.exists())
+
+    def test_a_folder_already_gone_counts_as_removed(self):
+        self.assertTrue(ev.remove_tree(Path(tempfile.gettempdir()) / "grill-eval-never-made", wait=0))
+
+
+class Regrade(unittest.TestCase):
+    def make_run(self, root, name):
+        run = root / name
+        run.mkdir()
+        task = TASKS[name.split("--")[0]]
+        prompt_ok = stream(("Skill", {"skill": "grill-spec"})) if task["name"] != "not-a-grill" else stream()
+        (run / "stream.jsonl").write_text("\n".join(prompt_ok), encoding="utf-8")
+
+    def test_regrade_keeps_the_order_the_variants_were_run_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for v in ("before", "after"):
+                self.make_run(root, f"not-a-grill--{v}--1")
+            (root / "variants.json").write_text('["before", "after"]', encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                ev.main(["--grade", str(root), "--tasks", "not-a-grill"])
+            self.assertIn("| Task | before | after |", out.getvalue())
+
+    def test_regrade_without_a_saved_order_falls_back_to_sorted(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for v in ("before", "after"):
+                self.make_run(root, f"not-a-grill--{v}--1")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                ev.main(["--grade", str(root), "--tasks", "not-a-grill"])
+            self.assertIn("| Task | after | before |", out.getvalue())
 
 
 if __name__ == "__main__":

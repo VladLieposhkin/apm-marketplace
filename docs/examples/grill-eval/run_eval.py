@@ -125,11 +125,32 @@ def write_gh_shims(bin_dir):
     (bin_dir / "gh.cmd").write_text(f'@"{Path(sys.executable)}" "{HERE / "fake_gh.py"}" %*\r\n', encoding="utf-8")
 
 
+def remove_tree(path, tries=6, wait=0.5):
+    """Delete a folder, retrying while Windows still has it open. True if it's gone.
+
+    On Windows a folder can't be deleted while any process still has it open, and a run's
+    child processes can take a moment to exit after `claude` does. So retry for a few
+    seconds, then leave it rather than lose the whole eval over a scratch folder.
+    """
+    for attempt in range(tries):
+        try:
+            shutil.rmtree(path)
+            return True
+        except FileNotFoundError:
+            return True
+        except OSError:
+            time.sleep(wait * (attempt + 1))
+    shutil.rmtree(path, ignore_errors=True)
+    return not Path(path).exists()
+
+
 def run_trial(task, variant, trial, out_dir, model, claude):
     tag = f"{task['name']}--{variant}--{trial}"
     run_dir = out_dir / tag
     run_dir.mkdir(parents=True)
-    with tempfile.TemporaryDirectory(prefix="grill-eval-") as tmp:
+    started = time.time()
+    tmp = tempfile.mkdtemp(prefix="grill-eval-")
+    try:
         ws = Path(tmp) / "workspace"
         shutil.copytree(FIXTURES, ws, ignore=shutil.ignore_patterns("issues.json"))
         if variant != "none":
@@ -144,12 +165,17 @@ def run_trial(task, variant, trial, out_dir, model, claude):
                "--permission-prompts", "none", "--allowedTools", TOOLS]
         if model:
             cmd += ["--model", model]
-        started = time.time()
         proc = subprocess.run(cmd, cwd=ws, env=env, capture_output=True, text=True, encoding="utf-8")
         (run_dir / "stream.jsonl").write_text(proc.stdout, encoding="utf-8")
         if proc.stderr.strip():
             (run_dir / "stderr.txt").write_text(proc.stderr, encoding="utf-8")
-    print(f"  {tag}: done in {time.time() - started:.0f}s", file=sys.stderr)
+        print(f"  {tag}: done in {time.time() - started:.0f}s", file=sys.stderr)
+    except Exception as err:  # one broken run is a failed run, not a failed eval
+        (run_dir / "stderr.txt").write_text(f"run_eval: {err!r}\n", encoding="utf-8")
+        print(f"  {tag}: failed after {time.time() - started:.0f}s: {err}", file=sys.stderr)
+    finally:
+        if not remove_tree(tmp):
+            print(f"  {tag}: left {tmp}, still in use; delete it later", file=sys.stderr)
     return run_dir
 
 
@@ -222,7 +248,10 @@ def main(argv=None):
 
     if args.grade:
         out_dir = Path(args.grade)
-        variants = sorted({p.name.split("--")[1] for p in out_dir.iterdir() if p.is_dir()})
+        found = {p.name.split("--")[1] for p in out_dir.iterdir() if p.is_dir()}
+        saved = out_dir / "variants.json"  # the order they were run in: baseline first
+        order = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else sorted(found)
+        variants = [v for v in order if v in found]
     else:
         claude = shutil.which("claude")
         if not claude:
@@ -233,6 +262,7 @@ def main(argv=None):
         variants = args.variants
         out_dir = HERE / "results" / time.strftime("%Y%m%d-%H%M%S")
         out_dir.mkdir(parents=True)
+        (out_dir / "variants.json").write_text(json.dumps(variants), encoding="utf-8")
         jobs = [(t, v, i) for t in tasks for v in variants for i in range(1, args.trials + 1)]
         print(f"{len(jobs)} runs, {args.jobs} at a time, into {out_dir}", file=sys.stderr)
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
