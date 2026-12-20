@@ -73,7 +73,7 @@ Version:
 - The grill's best question, and the author's answer:
 - What went wrong on a spec my pack wasn't tuned for?
 - What my audit of my spec's delivery found, and the break I tried:
-- What my spec's auditor found in my delivery, and what I changed in my pack:
+- What the bottle spec's author found when they audited my delivery, and what I changed in my pack:
 
 ## 3B. Split and lock
 

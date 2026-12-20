@@ -2,7 +2,7 @@
 name: test-designer
 description: Writes the failing tests for an issue from the issue and AGENTS.md alone, without seeing the code. Use before anything is built, so the tests check what the issue asks for, not what the code happens to do.
 model: sonnet
-tools: Read, Glob, Grep, Write, Edit
+tools: Read, Glob, Grep, Write
 ---
 
 # Test designer

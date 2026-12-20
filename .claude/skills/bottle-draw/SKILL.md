@@ -56,4 +56,4 @@ python .claude/skills/bottle-draw/draw.py --seed <the same seed> <the same argum
 
 Each copy keeps its title, `Spec: <feature>`, and starts with a line naming its author (`Spec author: @<from>`) and a marker the script uses to find the copy again, so running `--apply` twice doesn't post twice. Comments and the `grilled` label aren't copied.
 
-Report each posted issue's link, then a short announcement the maintainer can read out: who delivers whose spec, that the author is the product owner who answers questions on the issue, and the dates (deliver and push `issue-<b>` by the end of Thursday, audit by Friday).
+Report each posted issue's link, then a short announcement the maintainer can read out: who delivers whose spec, that the author is the product owner who answers questions on the issue, and the dates from block A of the curriculum's week 3 (when to push `issue-<b>`, and when the audit is due).

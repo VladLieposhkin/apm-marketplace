@@ -782,11 +782,6 @@
 .ok { color: #2f8a5b; font-weight: 700; }
 .bad { color: var(--rust); font-weight: 700; }
 .mock-tag { font-size: 0.65rem; font-weight: 700; color: var(--rust); text-transform: uppercase; letter-spacing: 0.08em; }
-.eval-example .label + p { font-size: 0.82rem; margin-bottom: 0.4rem; }
-.eval-example ul { font-size: 0.82rem; margin: 0 0 0.4rem; }
-.eval-example li { margin: 0; line-height: 1.4; }
-.eval-example table { font-size: 0.78rem; margin: 0; }
-.eval-example td, .eval-example th { padding: 0.22rem 0.5rem; }
 
 /* History */
 .spec-map { width: 100%; height: auto; display: block; margin-top: 0.2rem; font-family: inherit; }
@@ -900,3 +895,31 @@
 .cmp2 .hard { background: #eaf4ec !important; }
 .slidev-layout .cmp2 code { font-size: 0.68rem; }
 .cmp2 + .note { margin-top: 0.8rem; }
+
+/* Week 3: the grill eval, its files and how they fit */
+.eval-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.2rem; margin-top: 0.2rem; }
+.eval-files .ef-head { font-size: 0.72rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+.eval-files .ef-head code { font-size: 0.7rem; }
+.eval-files .ef-n { display: inline-block; width: 1.15rem; height: 1.15rem; line-height: 1.15rem; border-radius: 50%; background: var(--rust); color: #fff; text-align: center; font-size: 0.65rem; margin-right: 0.35rem; }
+.slidev-layout .eval-files pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; padding: 0.4rem 0.6rem !important; border-radius: 8px; overflow: hidden; }
+.slidev-layout .eval-files pre code { background: transparent !important; padding: 0 !important; color: inherit; }
+.eval-map { width: 100%; height: auto; display: block; margin-top: 0.1rem; font-family: inherit; max-height: 21rem; }
+.eval-map .col { fill: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+.eval-map .box { fill: #ffffff; stroke: #c4d4de; stroke-width: 1.2; }
+.eval-map .box.hot { fill: #fdf0d2; stroke: #d99a1e; }
+.eval-map .box.out { fill: #eef6fb; stroke: var(--sea); }
+.eval-map .box.table { fill: #eaf4ec; stroke: #2f8a5b; }
+.eval-map .run { fill: #f4f9fc; stroke: var(--sea); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.eval-map .t { fill: var(--navy); font-size: 14px; font-weight: 800; }
+.eval-map .d { fill: var(--muted); font-size: 11.5px; }
+.eval-map .m { fill: var(--ink); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; font-weight: 400; }
+.eval-map .lab { fill: var(--rust); font-size: 10.5px; font-family: ui-monospace, Consolas, monospace; }
+.eval-map .arrow { fill: none; stroke: var(--rust); stroke-width: 1.6; }
+.eval-map .step { fill: var(--rust); font-weight: 800; font-size: 12px; }
+.eval-map .step-in { fill: var(--rust); }
+.eval-map .arrow-head { fill: var(--rust); }
+.eval-cmd { margin-top: 0.3rem; }
+.eval-scope { display: grid; gap: 0.15rem; font-size: 0.74rem; color: var(--muted); margin: -0.2rem 0 0.55rem; }
+.eval-scope .es-l { display: inline-block; width: 4.6rem; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+.slidev-layout .eval-scope code { font-size: 0.68rem; }
+.eval-note { margin-top: 0.6rem; font-size: 0.78rem; }

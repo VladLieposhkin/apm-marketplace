@@ -32,15 +32,17 @@ selectable: true
 
 <div class="agenda">
 
-<div v-click><span class="t">14 min</span><div><strong>A · Message in a bottle</strong> Scripts and hooks, how the draw works, then the draw, live: your spec goes to someone else, and theirs comes to you</div></div>
+<div v-click><span class="t">4 min</span><div><strong>Where we are</strong> The voyage so far, and what week 2 taught you</div></div>
 
-<div v-click><span class="t">13 min</span><div><strong>B · Guardrails</strong> Why a rule in a prompt isn't a guard, and the pack split into agents, with code between the steps</div></div>
+<div v-click><span class="t">13 min</span><div><strong>A · Message in a bottle</strong> Scripts and hooks, then the draw, live: your spec goes to someone else</div></div>
 
-<div v-click><span class="t">7 min</span><div><strong>C · Headless</strong> Your pack from a script, with nobody at the keyboard</div></div>
+<div v-click><span class="t">13 min</span><div><strong>B · Guardrails</strong> Why a rule in a prompt isn't a guard, and the pack split into agents</div></div>
+
+<div v-click><span class="t">4 min</span><div><strong>C · Headless</strong> Your pack from a script, with nobody at the keyboard</div></div>
 
 <div v-click><span class="t">11 min</span><div><strong>D · Evals</strong> From one run to proof that a change works, with a live eval of the grill</div></div>
 
-<div v-click><span class="t">5 min</span><div><strong>The week ahead</strong> What you push, and Friday's checkpoint</div></div>
+<div v-click><span class="t">5 min</span><div><strong>The week ahead</strong> What you push, and the checkpoint after the break</div></div>
 
 <div v-click><span class="t">10 min</span><div><strong>Start, and questions</strong> Begin block A: grill the spec on your board</div></div>
 
@@ -49,7 +51,7 @@ selectable: true
 <div class="note" v-click>Words tell the agent what to do. Code checks that it did.</div>
 
 <!--
-~0:30. Six parts. A to D are also this week's four blocks, so a slide that says "block B" means the guardrails work. The bottle comes first because it's live: the specs land in your forks while we talk, and you can start grilling yours at the end.
+~0:30. Seven parts, an hour in all. A to D are also this week's four blocks, so a slide that says "block B" means the guardrails work. The bottle comes first because it's live: the specs land in your forks while we talk, and you can start grilling yours at the end.
 -->
 
 ---
@@ -233,7 +235,7 @@ python .claude/skills/bottle-draw/draw.py --seed <the same seed> <the same argum
 
 Each copy keeps its title, `Spec: <feature>`, and starts with a line naming its author (`Spec author: @<from>`) and a marker the script uses to find the copy again, so running `--apply` twice doesn't post twice. Comments and the `grilled` label aren't copied.
 
-Report each posted issue's link, then a short announcement the maintainer can read out: who delivers whose spec, that the author is the product owner who answers questions on the issue, and the dates (deliver and push `issue-<b>` by the end of Thursday, audit by Friday).
+Report each posted issue's link, then a short announcement the maintainer can read out: who delivers whose spec, that the author is the product owner who answers questions on the issue, and the dates from block A of the curriculum's week 3 (when to push `issue-<b>`, and when the audit is due).
 ````
 
 </div>
@@ -312,7 +314,7 @@ class: demo
 <!--
 ~4:00. Four clicks for the steps, one for the issue it posts, one for <b>. Ask the room for a seed: a word, a number, anyone's. Run the dry run with it first (it takes a minute: it reads every fork), and show who's left out. Anyone left out joins later with a rerun for them.
 Read one spec the skill flagged, if any. Then say yes, and it posts with --apply and the same seed. Everyone: check your island-hopper issues now.
-If GitHub is slow, the dry run's chain is the draw: the seed guarantees --apply posts the same one.
+With 15 to 20 specs, reading them takes a few minutes: talk through the chain while it reads, and keep last week's dry run as a fallback. If GitHub is slow, the dry run's chain is the draw: the seed guarantees --apply posts the same one.
 -->
 
 ---
@@ -527,7 +529,7 @@ Frontmatter hooks: Claude Code supports them on skills and subagents, scoped to 
 <div class="compare">
 <div v-click>The agent tries to edit <code>tests/component/Reset.test.tsx</code></div>
 <div v-click>Exit 2: <em>"a locked test. Don't change the tests: if one looks wrong, stop and say which and why."</em></div>
-<div v-click>A person decides whether the test is wrong</div>
+<div v-click>A person decides. A wrong test means a new run, not an unlocked one</div>
 </div>
 
 </div>
@@ -553,6 +555,7 @@ Frontmatter hooks: Claude Code supports them on skills and subagents, scoped to 
 
 <!--
 ~2:00. Block B: you add both to your own pack, from the example. It's the ⚙️ Deterministic Guard badge, and with the test commit before the code, 🧪 Test First.
+When a locked test really is wrong (the test designer guessed an import path, say), the run ends there: fix what misled the test designer, clear the branch, run again. A lock you lift whenever a test is in the way isn't a lock.
 Try the hook in the room if there's time: ask Claude to "fix the failing test" in a branch with a tests-commit. It's stopped, and has to say why the test is wrong instead.
 -->
 
@@ -568,7 +571,7 @@ Try the hook in the room if there's time: ask Claude to "fix the failing test" i
 <div class="stages">
 <div class="stage now" v-click><span class="sn">1</span><div><strong>A test-designer agent</strong> <code>.apm/agents/test-designer.agent.md</code>, <code>model: sonnet</code>, tools <code>Read Glob Grep Write</code>, told never to open <code>src/</code></div></div>
 <div class="stage now" v-click><span class="sn">2</span><div><strong>Red, then lock</strong> <code>verify</code> fails, the tests are committed alone, <code>tests-commit</code> written</div></div>
-<div class="stage now" v-click><span class="sn">3</span><div><strong>The check and the hook</strong> from the example, in your pack, listed in <code>includes:</code></div></div>
+<div class="stage now" v-click><span class="sn">3</span><div><strong>One script, two uses</strong> <code>check_tests_unchanged.py</code> in <code>.apm/hooks/scripts/</code>: the hook before every edit, the check after the code</div></div>
 </div>
 
 </div>
@@ -586,7 +589,7 @@ Try the hook in the room if there's time: ask Claude to "fix the failing test" i
 </div>
 
 <!--
-~1:30. A subagent in Claude Code has its own context: it sees only what you hand it, and what it reads. In a skill, "never open src/" is still words, so check the first run: did it stay out? The example's temporary folder is the version that can't fail.
+~1:30. A subagent in Claude Code has its own context: it sees only what you hand it, and what it reads. In a skill, "never open src/" is still words, and Glob and Grep can reach src/, so check the first run: did it stay out? The example's temporary folder is the version that can't fail.
 Run it on your own spec, <s>, with week 1's change loop, one change per run.
 -->
 
@@ -598,19 +601,20 @@ Run it on your own spec, <s>, with week 1's change loop, one change per run.
 <div>
 
 <div class="prompt-box">
-<div class="prompt-title">scripts/run-headless.py, in your pack</div>
-<code>claude -p "/deliver-item &lt;n&gt;"</code><br/>
-<code>&nbsp;&nbsp;--output-format json</code><br/>
-<code>&nbsp;&nbsp;--allowedTools "Read Glob Grep Edit Write Bash(git *) Bash(gh issue view *) Bash(npm *) Bash(npx *)"</code><br/>
-<code>&nbsp;&nbsp;--permission-mode acceptEdits</code><br/>
-<code>&nbsp;&nbsp;--max-turns 80 --max-budget-usd 5</code><br/>
-<code>&nbsp;&nbsp;&gt; .verification/issue-&lt;n&gt;/run.json</code>
+<div class="prompt-title">scripts/run-headless.sh, in your pack (.ps1 on Windows)</div>
+<code>claude -p "/deliver-item &lt;n&gt;" \</code><br/>
+<code>&nbsp;&nbsp;--output-format json \</code><br/>
+<code>&nbsp;&nbsp;--allowedTools "Read Glob Grep Edit Write</code><br/>
+<code>&nbsp;&nbsp;&nbsp;&nbsp;Bash(git *)" \</code><br/>
+<code>&nbsp;&nbsp;--permission-mode acceptEdits \</code><br/>
+<code>&nbsp;&nbsp;--max-turns 80 --max-budget-usd 5 \</code><br/>
+<code>&nbsp;&nbsp;&gt; "$tmp"&nbsp;&nbsp;# moved into .verification/ after</code>
 </div>
 
 <div class="compare">
-<div v-click><strong><code>--allowedTools</code></strong> is everything it may run without asking, because nobody is there to ask. Start small</div>
+<div v-click><strong><code>--allowedTools</code></strong> is everything it may run without asking. This one is too short, on purpose: read what the run was refused, and add only what it needed</div>
 <div v-click><strong><code>--max-turns</code>, <code>--max-budget-usd</code></strong> stop a run that's going wrong</div>
-<div v-click><strong>A question?</strong> Your stop rule ends the run. Answered on the issue? It carries on</div>
+<div v-click><strong>A question?</strong> Your pack reads the comments first: answered there, it carries on. If not, the stop rule ends the run</div>
 </div>
 
 </div>
@@ -625,11 +629,13 @@ Run it on your own spec, <s>, with week 1's change loop, one change per run.
 </div>
 </div>
 
-<div class="note" v-click>Committed on <code>headless-&lt;s&gt;</code>: it's how Friday's check knows the run was headless, and it replaces copying numbers from <code>/usage</code>.</div>
+<div class="note" v-click>Committed on <code>headless-&lt;s&gt;</code>: it's how the checkpoint knows the run was headless, and it replaces copying numbers from <code>/usage</code>.</div>
 
 <!--
-~3:00. Demo if there's time: the eval in a few slides runs this way, so you'll see it live there anyway.
+~4:00. The list is too short on purpose. The first run is usually refused gh issue view and stops within a minute; the script prints every refusal from run.json's permission_denials, and participants add the narrowest rule for each one their pack needed. Later refusals are npm (verify) and python (the lock check: without it, no ledger row). Done when a run on <s> has nothing refused that the pack needed. Demo if there's time: the eval in a few slides runs this way, so you'll see it live there anyway.
 Least privilege: never --dangerously-skip-permissions on your own machine. A tool that isn't allowed is refused, and the run carries on without it; note what it tried in NOTES.md 3C.
+Write the output outside the repo and move it in afterwards: a redirect straight into .verification/ makes the file before claude starts, and the pack stops at an untracked file on main. Start from a clean tree for the same reason.
+Windows: Claude Code runs commands through its PowerShell tool, so add PowerShell(...) rules next to the Bash(...) ones, or gh issue view is refused. Don't use > in Windows PowerShell 5.1: it writes UTF-16. docs/examples/headless/ has a tested .sh and .ps1.
 run.json is small and holds no transcript. Don't commit stream-json output or /export: your fork is public, and a transcript holds every command's output.
 Earns 🤖 Headless. Two frozen runs: the gap between them is the noise a change has to beat.
 -->
@@ -691,103 +697,172 @@ Earns 🤖 Headless. Two frozen runs: the gap between them is the noise a change
 
 ---
 
-# Evaluating the grill
+# What's in the files
 
-<div class="eval-example grid grid-cols-[1fr_1.35fr] gap-8">
+<div class="eval-scope">
+<div><span class="es-l">Variants</span><code>none</code> no skill · <code>before</code> week 2's grill · <code>after</code> asks the author</div>
+<div><span class="es-l">Tasks</span><code>someone-elses-spec</code> @alice's issue #7 · <code>your-own-spec</code> yours · <code>not-a-grill</code> "explain <code>src/trip.ts</code>": it mustn't run</div>
+</div>
+
+<div class="eval-files">
 <div>
+<div class="ef-head"><span class="ef-n">1</span><code>tasks.json</code> · the test case</div>
 
-<div class="label">The variants</div>
-
-`none` (no skill), `before` (week 2's grill), `after` (asks the author). Each in a fresh folder, run headless.
-
-<div class="label">The tasks</div>
-
-- **someone-elses-spec:** a bottle spec by @alice, issue #7
-- **your-own-spec:** a spec by you
-- **not-a-grill:** "explain `src/trip.ts`": it shouldn't run
-
-<div class="label">The trick: a fake <code>gh</code></div>
-
-First on the `PATH`. It serves the fixture issues, and logs every comment and edit. It never touches GitHub.
+```json
+{ "name": "someone-elses-spec",
+  "prompt": "Grill the spec in issue 7 before I deliver it.",
+  "issue": "7",
+  "graders": ["asks-on-issue", "mentions-author:alice",
+    "one-question-posted", "leaves-spec-alone", "max-turns:20"] }
+```
 
 </div>
-<div>
+<div v-click>
+<div class="ef-head"><span class="ef-n">2</span><code>fixtures/issues.json</code> · what the fake <code>gh</code> serves</div>
 
-<div class="label">The graders, all code</div>
+```json
+{ "you": "bob",
+  "issues": { "7": { "title": "Spec: Confirm before Reset trip",
+    "body": "> **Spec author: @alice** · copied by the bottle draw.
+             > Ask your questions on this issue…" } } }
+```
 
-| Checks that… | How |
-| --- | --- |
-| It asks on #7 | the fake `gh` logged a comment |
-| It mentions @alice | the comment's text |
-| One question, then stop | exactly one comment |
-| It leaves the spec alone | no edit, no label |
-| Your spec: asked here | `?` in the reply, no comment |
-| Not a grill: didn't run | no `Skill` call in the events |
-| Within 20 turns | `num_turns` in the result |
+</div>
+<div v-click>
+<div class="ef-head"><span class="ef-n">3</span><code>skills/after/grill-spec/SKILL.md</code> · the change</div>
+
+```md
+- If not, it's **someone else's spec**: only its author can
+  answer. Post each question as a comment on the issue that
+  starts with `@<author>`, and end your turn.
+```
+
+</div>
+<div v-click>
+<div class="ef-head"><span class="ef-n">4</span><code>fake_gh.py</code> · first on the PATH</div>
+
+```python
+if verb == "comment":
+    log({"action": "comment", "issue": n,
+         "body": body_of(rest)})   # → gh-log.jsonl
+```
+
+</div>
+<div v-click>
+<div class="ef-head"><span class="ef-n">5</span><code>gh-log.jsonl</code> · what a run leaves</div>
+
+```json
+{"action": "comment", "issue": "7",
+ "body": "@alice Question 1: the edge case lists
+          \"An empty trip\" but doesn't say what…"}
+```
+
+</div>
+<div v-click>
+<div class="ef-head"><span class="ef-n">6</span><code>run_eval.py</code> · one grader, plain code</div>
+
+```python
+if name == "asks-on-issue":
+    on_issue = [c for c in comments
+                if c["issue"] == task["issue"]]
+    return bool(on_issue)
+```
 
 </div>
 </div>
 
-<div class="note" v-click>No grader asks a model, so the same run always gets the same grade. Use an LLM judge only for what code can't check, like "is this question about <em>this</em> spec?"</div>
+<div class="note eval-note" v-click>No grader asks a model, so the same run always gets the same grade. Use an LLM judge only for what code can't check, like "is this question about <em>this</em> spec?"</div>
 
 <!--
-~2:00. docs/examples/grill-eval. Walk the grader table top to bottom: they read two things, the fake gh's log (what the agent tried to do on GitHub) and the run's stream of events (which tools and skills it used, its turns and tokens).
-The last task matters more than people expect: a skill's description decides when it runs. Edit it, and it may stop running when it should, or start when it shouldn't. Test both directions.
+~2:30. docs/examples/grill-eval. Top strip first: three versions of the skill, three tasks. Each task tests one thing: the change works (someone-elses-spec), nothing broke (your-own-spec), and the skill's description doesn't make it run when nobody asked (not-a-grill). That last one matters more than people expect: edit a description, and a skill may stop running when it should, or start when it shouldn't.
+Then six files, in the order the eval uses them, for the one task you'll run live. Click through before you run it, so the output reads as these files talking to each other.
+1. The task names the prompt Claude gets and the graders its run must pass. 2. The fixture issue is the bottle spec: its body says @alice wrote it, and the fake gh says you're bob. 3. The one rule week 3 added. 4. The fake gh doesn't post anything: it writes what Claude tried to do to a log. 5. That log line is all asks-on-issue needs. 6. The grader is three lines: no model judges anything.
 -->
 
 ---
 class: demo
 ---
 
-# Live: with and without the change
+# Live: how the parts fit
 
-<div class="grid grid-cols-[1.1fr_1fr] gap-8">
-<div>
+<svg class="eval-map" viewBox="0 -22 900 362" role="img" aria-label="SKILL.md and the fixtures are copied into a temporary folder with a fake gh; claude -p runs there with the task's prompt and leaves gh-log.jsonl and stream.jsonl; the graders read those two files and make the table">
+<defs><marker id="eval-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" class="arrow-head" /></marker></defs>
+<text class="col" x="0" y="-6">THE INPUTS</text>
+<rect class="box" x="0" y="26" width="180" height="58" rx="8" />
+<text class="t" x="12" y="50">SKILL.md</text>
+<text class="d" x="12" y="70">before or after: the variant</text>
+<rect class="box" x="0" y="128" width="180" height="78" rx="8" />
+<text class="t" x="12" y="152">fixtures/</text>
+<text class="d" x="12" y="172">AGENTS.md · src/trip.ts</text>
+<text class="d" x="12" y="191">issues.json: issue 7, by @alice</text>
+<rect class="box" x="0" y="256" width="180" height="58" rx="8" />
+<text class="t" x="12" y="280">tasks.json</text>
+<text class="d" x="12" y="300">a prompt, and its graders</text>
+<g v-click="1">
+<text class="col" x="230" y="-6"><tspan class="step">1</tspan>  SET UP: A TEMP FOLDER PER RUN</text>
+<rect class="run" x="230" y="6" width="300" height="328" rx="12" />
+<rect class="box" x="250" y="22" width="260" height="70" rx="8" />
+<text class="t" x="262" y="45">the folder</text>
+<text class="m" x="262" y="64">AGENTS.md · src/trip.ts</text>
+<text class="m" x="262" y="82">.claude/skills/grill-spec/</text>
+<rect class="box" x="250" y="134" width="260" height="70" rx="8" />
+<text class="t" x="262" y="157">fake gh  <tspan class="m">first on the PATH</tspan></text>
+<text class="d" x="262" y="176">serves issue 7, says you're bob,</text>
+<text class="d" x="262" y="194">logs every write. Never GitHub</text>
+<path class="arrow" d="M 180 55 L 250 55" marker-end="url(#eval-arrow)" />
+<path class="arrow" d="M 180 152 C 215 152, 220 76, 250 76" marker-end="url(#eval-arrow)" />
+<path class="arrow" d="M 180 186 C 215 186, 220 178, 250 178" marker-end="url(#eval-arrow)" />
+</g>
+<g v-click="2">
+<text class="col" x="580" y="-6"><tspan class="step">2</tspan>  RUN: WHAT IT LEAVES</text>
+<rect class="box hot" x="250" y="250" width="260" height="70" rx="8" />
+<text class="t" x="262" y="273">claude -p</text>
+<text class="m" x="262" y="292">"Grill the spec in issue 7…"</text>
+<text class="d" x="262" y="310">headless: no chat, no prompts</text>
+<path class="arrow" d="M 180 285 L 250 285" marker-end="url(#eval-arrow)" />
+<path class="arrow" d="M 380 250 L 380 204" marker-end="url(#eval-arrow)" marker-start="url(#eval-arrow)" />
+<text class="lab" x="390" y="224">gh issue view 7</text>
+<text class="lab" x="390" y="239">gh issue comment 7</text>
+<rect class="box out" x="580" y="138" width="150" height="62" rx="8" />
+<text class="t" x="592" y="162">gh-log.jsonl</text>
+<text class="d" x="592" y="182">comments, edits, labels</text>
+<rect class="box out" x="580" y="254" width="150" height="62" rx="8" />
+<text class="t" x="592" y="278">stream.jsonl</text>
+<text class="d" x="592" y="298">tool calls, the reply</text>
+<path class="arrow" d="M 510 169 L 580 169" marker-end="url(#eval-arrow)" />
+<path class="arrow" d="M 510 285 L 580 285" marker-end="url(#eval-arrow)" />
+</g>
+<g v-click="3">
+<text class="col" x="770" y="-6"><tspan class="step">3</tspan>  GRADE</text>
+<rect class="box hot" x="770" y="150" width="130" height="78" rx="8" />
+<text class="t" x="782" y="174">graders</text>
+<text class="d" x="782" y="194">plain Python,</text>
+<text class="d" x="782" y="212">no model judges</text>
+<path class="arrow" d="M 730 169 H 770" marker-end="url(#eval-arrow)" />
+<path class="arrow" d="M 730 285 H 750 V 210 H 770" marker-end="url(#eval-arrow)" />
+</g>
+<g v-click="4">
+<rect class="box table" x="770" y="264" width="130" height="70" rx="8" />
+<text class="t" x="782" y="287"><tspan class="step-in">4</tspan> the table</text>
+<text class="m" x="782" y="307">before ✗ 0/1</text>
+<text class="m" x="782" y="324">after  ✓ 1/1</text>
+<path class="arrow" d="M 835 228 L 835 264" marker-end="url(#eval-arrow)" />
+</g>
+</svg>
 
-<div class="prompt-box">
-<div class="prompt-title">From the apm-marketplace folder</div>
-<code>python docs/examples/grill-eval/run_eval.py --variants before after --trials 3</code>
-</div>
-
-<div class="small">3 tasks × 2 variants × 3 trials = 18 runs, four at a time, on Sonnet: about three minutes.</div>
-
-<div class="label mt-2">What <code>run_eval.py</code> does for each run</div>
-
-<div class="stages compact-steps">
-<div class="stage now" v-click="1"><span class="sn">1</span><div><strong>A fresh folder</strong> A temp copy of the fixture repo, plus that variant's grill skill. <code>none</code> gets no skill</div></div>
-<div class="stage now" v-click="2"><span class="sn">2</span><div><strong>A fake <code>gh</code></strong> First on the PATH: it serves the fixture issues and logs every comment and edit to <code>gh-log.jsonl</code></div></div>
-<div class="stage now" v-click="3"><span class="sn">3</span><div><strong>Headless <code>claude -p</code></strong> The task's prompt, no permission prompts, only <code>gh</code>, read tools and <code>Skill</code>. Every event goes to <code>stream.jsonl</code></div></div>
-<div class="stage now" v-click="4"><span class="sn">4</span><div><strong>Grade, then the table</strong> The code graders read those two files. Each cell is passes out of trials; the files stay in <code>results/&lt;time&gt;/</code></div></div>
-</div>
-
-</div>
-<div>
-
-<div class="mock-tag">The shape of the output · your numbers will vary</div>
-
-| Task | before | after |
-| --- | --- | --- |
-| someone-elses-spec | ✗ 0/3 | ✓ 3/3 |
-| your-own-spec | ✓ 3/3 | ✓ 3/3 |
-| not-a-grill | ✓ 3/3 | ✓ 3/3 |
-| *Tokens per run* | … | … |
-
-<div class="small">Then turns, seconds and cost per run, and each failed check with what its grader saw.</div>
-
-<div class="compare mt-2">
-<div v-click="5">While it runs: open one run's <code>stream.jsonl</code> and <code>gh-log.jsonl</code></div>
-<div v-click="6"><strong>Read the table top-down:</strong> did the change work, did it break anything, what does it cost?</div>
-<div v-click="7">Then <code>--variants none after</code>: how much is the skill, and how much is the model?</div>
-</div>
-
-</div>
+<div class="prompt-box eval-cmd">
+<div class="prompt-title">Now run it · from the apm-marketplace folder</div>
+<code>python docs/examples/grill-eval/run_eval.py --tasks someone-elses-spec --variants before after --trials 1</code>
 </div>
 
 <!--
-~4:00. Start it at the top of the slide, so it finishes while you talk. Sign in first: claude auth status.
-Clicks 1–4 walk one run through run_eval.py while the 18 run: the folder, the fake gh, the headless call, then the grading. Slide 19 named the parts; this is the order they happen in. Then clicks 5–7 are what to do with the output.
-If a trial of "after" fails, that's the best outcome for teaching: open its gh-log and stream, and find why. Is it the skill, or noise? Three trials is the smallest number where you can tell.
-If anything goes wrong live, re-grade a saved run instead: python docs/examples/grill-eval/run_eval.py --grade docs/examples/grill-eval/results/<time>. Results always land in docs/examples/grill-eval/results/, wherever you run it from.
+~4:00. Run claude auth status first. Start the command now: two runs, about half a minute. The output prints the same four steps as the clicks, so click as each one appears.
+The inputs on the left come with the example. In block D they write their own: their week 2 and week 3 SKILL.md as two variants, plus one task in tasks.json, its fixture issue in fixtures/issues.json, and a grader in grade().
+1. Set up: each run gets its own temporary folder. The fixtures and that variant's SKILL.md are copied in, and a fake gh goes first on the PATH. It serves issues.json, which never goes in the folder.
+2. Run: claude -p gets the task's prompt. When it runs gh, the fake one answers from issues.json and logs any write. It leaves two files.
+3. Grade: the graders the task named (tasks.json lists them) read only those two files. "Wrote nothing on GitHub" and "commented on #7" in the output come straight from gh-log.jsonl.
+4. The table. Then: one run proves one run. Block D runs both their grills on all three tasks and one of their own, three trials each, 24 runs: did the change work every time, and did it break your-own-spec?
+If it goes wrong live, re-grade a saved run: python docs/examples/grill-eval/run_eval.py --grade docs/examples/grill-eval/results/20261219-225726 --tasks someone-elses-spec. results/ is gitignored, so saved runs exist only on the machine that made them. Add --explain to see every file and grader.
 -->
 
 ---
@@ -842,7 +917,7 @@ Both run the agent through the GitHub Copilot SDK; neither has a Claude Code exe
 
 <div class="dash-tiles">
 <div class="stat"><div class="k">Pass rate</div><div class="v">93%</div><div class="d">14 of 15 trials, v0.3.4</div></div>
-<div class="stat"><div class="k">pass^3</div><div class="v">81%</div><div class="d">all 3 trials of a task pass</div></div>
+<div class="stat"><div class="k">pass^5</div><div class="v">67%</div><div class="d">tasks where all 5 trials pass</div></div>
 <div class="stat"><div class="k">Tokens per run</div><div class="v">48k</div><div class="d">▼ 12% on v0.3.3</div></div>
 <div class="stat"><div class="k">Turns per run</div><div class="v">14</div><div class="d">▲ 1 on v0.3.3</div></div>
 </div>
@@ -888,11 +963,11 @@ Both run the agent through the GitHub Copilot SDK; neither has a Claude Code exe
 </div>
 </div>
 
-<div class="note" v-click>Read it top-down: the trend says a change broke something, the task table says where, pass^3 says how far you can rely on it, and tokens say what it costs.</div>
+<div class="note" v-click>Read it top-down: the trend says a change broke something, the task table says where, pass^5 says how far you can rely on it, and tokens say what it costs.</div>
 
 <!--
 ~1:00. The story in the numbers: 0.3.3 reworded the grill's "whose spec" step, and it stopped waiting after its question, so it guessed. The trend caught it; the table showed which tasks; 0.3.4 fixed it and cut tokens too.
-pass^3 is the chance that all three trials of a task pass. It's the honest number for "can I rely on it", and it's always lower than the pass rate.
+pass^5 is the share of tasks where all five trials pass: 2 of 3 here. It's the honest number for "can I rely on it", and it's always lower than the pass rate.
 -->
 
 ---
@@ -901,7 +976,7 @@ pass^3 is the chance that all three trials of a task pass. It's the honest numbe
 
 <div class="agenda week-blocks">
 
-<div v-click><span class="t">2½ h</span><div><strong>A · Message in a bottle</strong> Teach the grill to ask the author, grill and deliver <code>&lt;b&gt;</code>, answer on yours, audit its delivery</div><span class="push-tag">📤 <code>issue-&lt;b&gt;</code> · comments</span></div>
+<div v-click><span class="t">2½ h</span><div><strong>A · Message in a bottle</strong> Teach the grill to ask the author and the pack to read the comments, grill and deliver <code>&lt;b&gt;</code>, answer on yours, audit its delivery</div><span class="push-tag">📤 <code>issue-&lt;b&gt;</code> · comments</span></div>
 
 <div v-click><span class="t">2 h</span><div><strong>B · Split and lock</strong> A test designer that never sees the code, red, then the tests lock: a check and a hook</div><span class="push-tag">📤 apm-marketplace <code>main</code></span></div>
 
@@ -913,7 +988,7 @@ pass^3 is the chance that all three trials of a task pass. It's the honest numbe
 
 <!--
 ~1:00. The curriculum's week 3, in order. Copy the week 3 sections of the basic pack's NOTES.md into yours first.
-A runs all week, because it waits on other people: grill today, deliver by Thursday, audit by Friday. Do B to D while you wait for answers.
+A runs all week, because it waits on other people: grill today, push by Monday 4 January, audit by Thursday 7. Grill before the break, so authors can answer. Do B to D while you wait for answers.
 -->
 
 ---
@@ -942,7 +1017,7 @@ A runs all week, because it waits on other people: grill today, deliver by Thurs
 
 # The week ahead
 
-<div class="rhythm four">
+<div class="rhythm">
 
 <div class="day">
 <div class="dname">Mon 21</div>
@@ -954,34 +1029,26 @@ The draw. Grill the spec on your board, and ask its author.
 
 <div class="day" v-click>
 <div class="dname">Wed 23</div>
-<div class="dtitle">Drop-in</div>
+<div class="dtitle">Drop-in, before the break</div>
 
 Bring an unanswered question on your bottle spec, or a hook that won't fire.
 
 </div>
 
 <div class="day" v-click>
-<div class="dname">Thu 24</div>
+<div class="dname">Mon 4 Jan</div>
 <div class="dtitle">Bottle pushed</div>
 
 <code>issue-&lt;b&gt;</code> pushed, with a link on its issue.
 
 </div>
 
-<div class="day" v-click>
-<div class="dname">Fri 25</div>
-<div class="dtitle">Checkpoint · 4pm</div>
-
-Your audit posted. The check, then feedback.
-
 </div>
 
-</div>
-
-<div class="note" v-click>Watch your GitHub notifications: you're the product owner of your own spec this week.</div>
+<div class="note" v-click>No sessions from Thursday 24 December to Sunday 3 January, or on Epiphany, Wednesday 6. Your audit is due, and the checkpoint runs, at 4pm on Thursday 7 January. Watch your GitHub notifications: you're the product owner of your own spec this week.</div>
 
 <!--
-~0:30. Answer questions on your spec quickly: someone's run is waiting on you. No answer by Wednesday? The facilitator answers, or their pack goes on, assumption-bound.
+~0:30. Answer questions on your spec quickly: someone's run is waiting on you. No answer by the drop-in on Wednesday 23 December? The facilitator answers, or their pack goes on, assumption-bound.
 -->
 
 ---
@@ -998,7 +1065,7 @@ Your audit posted. The check, then feedback.
 | Your grill eval's table | Your pack's README | D |
 | Your Reflection on `headless-<s>` | apm-marketplace | C |
 
-<div class="note">By <strong>4pm Friday</strong>: the check reads only what's pushed or posted.</div>
+<div class="note">By <strong>4pm Thursday 7 January</strong>: the check reads only what's pushed or posted.</div>
 
 <!--
 ~1:00. The curriculum has the same table with what the check looks for on each.
@@ -1006,7 +1073,7 @@ Your audit posted. The check, then feedback.
 
 ---
 
-# Friday's checkpoint
+# Thursday's checkpoint
 
 <div class="grid grid-cols-2 gap-x-10 checklist">
 

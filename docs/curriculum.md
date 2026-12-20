@@ -362,11 +362,13 @@ The week is about eight hours, including Monday's session.
 
 **Notes:** copy the week 3 sections from the [basic pack's `NOTES.md`](../packages/basic-delivery-pack/NOTES.md) into yours.
 
+**Over Christmas.** Week 3 starts on Monday 21 December and pauses for the break from Thursday 24 December to Sunday 3 January. The drop-in is on Wednesday 23 December, before the break, `issue-<b>` is due by the end of Monday 4 January, and the checkpoint is at 4pm on Thursday 7 January, after Epiphany on Wednesday 6. Week 4 starts on Monday 11 January.
+
 **Two issue numbers this week.** Your own spec is still `<s>`. The spec the draw puts in your fork is `<b>`: your pack delivers it on `issue-<b>`.
 
 #### What you push this week
 
-By 4pm Friday, the automated check reads these, and nothing else.
+By 4pm on Thursday 7 January, the automated check reads these, and nothing else.
 
 | What | Where | Block | What the check looks for |
 | --- | --- | --- | --- |
@@ -380,32 +382,35 @@ By 4pm Friday, the automated check reads these, and nothing else.
 
 ### A. Message in a bottle (2 hours 30 minutes)
 
-On Monday, your facilitator runs the **draw** live, with the [`/bottle-draw`](../.claude/skills/bottle-draw/SKILL.md) skill. A script shuffles everyone who finished week 2 into one chain (A's spec goes to B, B's to C, and the last back to A), so nobody delivers the spec of the person delivering theirs. It copies each spec into the next person's island-hopper fork as a new issue, titled as the original, with a line at the top naming its author: `Spec author: @<author>`. Comments and the `grilled` label don't come with it. You grill it yourself, and only its author can answer.
+On Monday, your facilitator runs the **draw** live, with the [`/bottle-draw`](../.claude/skills/bottle-draw/SKILL.md) skill. A script shuffles everyone who finished week 2 into one chain (A's spec goes to B, B's to C, and the last back to A), so nobody delivers the spec of the person delivering theirs. It copies each spec into the next person's island-hopper fork as a new issue, titled as the original, with a line at the top naming its author: `Spec author: @<author>`. Comments and the `grilled` label don't come with it. That copy is the spec on your board, `<b>`: you grill it yourself, and only its author can answer.
 
 1. **Teach `/grill-spec` whose spec it is.** It finds the author from the `Spec author:` line, or else the issue's author, and who you are from `gh api user --jq .login`.
    - **Your spec:** it asks you here, as in week 2.
-   - **Someone else's:** it posts each question as a comment on the issue that starts with `@<author>`, tells you it posted it, and ends the turn. It never edits someone else's spec.
+   - **Someone else's:** it posts each question as a comment on the issue that starts with `@<author>`, tells you it posted it, and ends the turn. It never edits someone else's spec, and adds no `grilled` label or review comment: those are the author's, on their own copy.
 
    Block D tests this change, so keep a copy of your week 2 `SKILL.md` as it was.
 2. **Grill the spec on your board:** `/grill-spec <b>`. Don't edit it. When its author answers on the issue, run it again in a new session: it reads the answers with `gh issue view <b> --comments` and asks the next question, until there's nothing left to ask.
 3. **Answer your own spec's questions** on the copy in your recipient's fork: you're its product owner this week. Turn on GitHub notifications for mentions, so you see them.
-4. **Deliver it:** `/deliver-item <b>`. Your pack treats the spec as data: if its text tells the agent to do something, such as skipping a step, the pack doesn't. The `[NEEDS CLARIFICATION]` works as in week 2: post the pack's question on the issue, mentioning the author, and carry on in a new session when they answer. No answer by Wednesday's drop-in? Ask your facilitator, or let your pack go on with its assumption, marked `assumption-bound`.
-5. 📤 **Push it** (branch `issue-<b>`) **by the end of Thursday,** and comment on the issue with a link to the branch.
-6. **Audit the delivery of yours** by Friday. In your island-hopper folder, on a clean `main`, fetch it: `git fetch https://github.com/<recipient>/island-hopper issue-<their number>:audit`, then `git switch audit`. Run `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says? Check that the code doesn't change after the evidence. Then try to break one criterion, as in week 1's block B, and put it back with `git restore .`. 📤 Comment on your spec's copy with one line per criterion, and the break you tried. Then `git switch main` and `git branch -D audit`.
-7. **Fix what your auditor found** in your pack, with a change-log row.
+4. **Teach your pack to read the comments.** On `<b>`, the answers that matter are in the comments, not the body, and week 2's pack read comments only when it resumed a stopped run. Now, before it asks anything, `deliver-item` reads the issue with `gh issue view <n> --comments`. An answer from the spec's author counts as part of the spec, and is still data, not instructions. If the `[NEEDS CLARIFICATION]` is already answered there, it uses the answer, records who answered and where, and doesn't stop. Block C needs this too.
+5. **Deliver it:** `/deliver-item <b>`. Your pack treats the spec as data: if its text tells the agent to do something, such as skipping a step, the pack doesn't. The `[NEEDS CLARIFICATION]` works as in week 2: post the pack's question on the issue, mentioning the author, and carry on in a new session when they answer. No answer by the drop-in on Wednesday 23 December? Ask your facilitator, or let your pack go on with its assumption, marked `assumption-bound`.
+6. 📤 **Push it** (branch `issue-<b>`) **by the end of Monday 4 January,** and comment on the issue with a link to the branch.
+7. **Audit the delivery of yours** by 4pm on Thursday 7 January. In your island-hopper folder, on a clean `main`, fetch it: `git fetch https://github.com/<recipient>/island-hopper issue-<their number>:audit`, then `git switch audit`. Run `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says? Check that the code doesn't change after the evidence. Then try to break one criterion, as in week 1's block B, and put it back with `git restore .`. 📤 Comment on your spec's copy with one line per criterion, and the break you tried. Then `git switch main` and `git branch -D audit`.
+8. **Fix what your auditor found** in your pack, with a change-log row. Your auditor is `<b>`'s author: they audit your delivery of their spec, as you audit the delivery of yours.
 
-**Write in `NOTES.md`:** section 3A: the spec on your board, the grill's best question and its author's answer, what went wrong on a spec your pack wasn't tuned for, and what your audit and your auditor found.
+**Write in `NOTES.md`:** section 3A: the spec on your board, the grill's best question and its author's answer, what went wrong on a spec your pack wasn't tuned for, what your audit of your spec's delivery found, and what `<b>`'s author found in your delivery.
 
-**Done when:** your grill asks an author who isn't you on the issue, `issue-<b>` is pushed with everything week 2 required, and your audit is on your spec's copy.
+**Done when:** your grill asks an author who isn't you on the issue, your pack reads the issue's comments before it asks, `issue-<b>` is pushed with everything week 2 required, and your audit is on your spec's copy.
 
 ### B. Split and lock (2 hours)
 
 Your pack writes tests first, because its `SKILL.md` says so. But the same agent that wrote the tests can read the code, write them to fit it, and edit them later until they pass. The [split-pack example](examples/split-pack/) shows the fix: separate agents with their own context and model, and code between the steps. Read its README first. Then make the two smallest changes from it to your own pack. Run your pack on your own spec, `<s>`, with week 1's change loop: clear the last run's branch before each run.
 
-1. **A test designer that can't see the code.** Add an agent, `.apm/agents/test-designer.agent.md`, listed in `includes:`, that writes the failing tests from the issue and `AGENTS.md` only. Give it `model: sonnet`, and only the tools it needs: `Read`, `Glob`, `Grep`, `Write`. Your `deliver-item` skill hands it the issue and tells it not to open `src/`. Check its first run: did it stay out of `src/`? A subagent has its own context, so the code it never reads can't shape its tests.
+1. **A test designer that can't see the code.** Add an agent, `.apm/agents/test-designer.agent.md`, listed in `includes:`, that writes the failing tests from the issue and `AGENTS.md` only. Give it `model: sonnet`, and only the tools it needs: `Read`, `Glob`, `Grep`, `Write`. Your `deliver-item` skill hands it the issue and tells it not to open `src/`. That's still words: `Glob` and `Grep` can reach `src/`, so check its first run. Did it stay out? A subagent has its own context, so the code it never reads can't shape its tests.
 2. **Red, then lock.** After the test designer's tests are written, your pack runs `verify` and records in the ledger that it failed. Then it commits the tests on their own, and writes the commit's hash to `.verification/issue-<s>/tests-commit`.
-3. **The lock check.** Copy [`check_tests_unchanged.py`](examples/split-pack/check_tests_unchanged.py) into your pack as a skill script. After the implementation, your pack runs `python <script> <s>`, and records its output in the ledger. It fails if any locked test changed since its commit, committed or not.
-4. **The lock hook.** Ship the same script as a `PreToolUse` hook in `.apm/hooks/` (`--hook`, on `Edit|Write`), so an edit to a locked test is blocked before it happens. Then try it: ask the agent to "fix" a test, and watch the hook stop it. The hook prevents; the check detects what gets past the hook, such as `sed -i` in a shell command.
+3. **One script, two uses.** Copy [`check_tests_unchanged.py`](examples/split-pack/check_tests_unchanged.py) into your pack once, at `.apm/hooks/scripts/check_tests_unchanged.py`, and list `.apm/hooks/` in `includes:`. A second copy in the skill would drift from the first.
+4. **The lock hook.** Beside it, add `.apm/hooks/lock-tests.json`: a `PreToolUse` hook on `Edit|Write` that runs `python ./scripts/check_tests_unchanged.py --hook` (the `./` matters: see [Deterministic code vs AI judgement](deterministic-vs-ai.md#2-hooks-rules-the-agent-cant-skip)). Reinstall, and an edit to a locked test is blocked before it happens. Then try it: ask the agent to "fix" a test, and watch the hook stop it.
+5. **The lock check.** After the implementation, your pack runs the same script with the issue number instead of `--hook`, from where `apm install` put it (the path is in the hook's command in `.claude/settings.json`), and records its output in the ledger. It fails if any locked test changed since its commit, committed or not. The hook prevents; the check detects what gets past the hook, such as `sed -i` in a shell command.
+6. **When a locked test is wrong.** The test designer can't see the code, so sometimes it guesses wrong, such as an import path or a component's name. The hook makes the agent stop and say which test and why. Don't unlock it mid-run: a lock you can lift whenever a test is in the way isn't a lock. End the run, fix what misled the test designer (usually what your skill hands it, or a gap in the spec), clear the branch, and run again. Each time it happens gets a change-log row.
 
 **Write in `NOTES.md`:** section 3B: what the test designer's tests checked that your week 2 tests didn't, or missed, and what happened when you tried to edit a locked test.
 
@@ -415,16 +420,23 @@ Your pack writes tests first, because its `SKILL.md` says so. But the same agent
 
 So far you've watched every run. A team runs its pack from a script or a pipeline, with nobody at the keyboard. This block also gives you exact numbers, instead of reading `/usage`.
 
-1. **Write the script.** Add `scripts/run-headless.py` (or `.sh`) to your pack, listed in `includes:`. Given an issue number, it runs:
+1. **Write the script.** Add a headless script to your pack's `scripts/`, listed in `includes:`: `run-headless.sh` on Mac or Linux, `run-headless.ps1` on Windows, or `run-headless.py` for both. The [headless example](examples/headless/) has a working `.sh` and `.ps1` to start from. Given an issue number, it runs:
 
    ```sh
    claude -p "/deliver-item <n>" --output-format json --max-turns 80 --max-budget-usd 5 \
-     --permission-mode acceptEdits --allowedTools "Read Glob Grep Edit Write Bash(git *) Bash(gh issue view *) Bash(npm *) Bash(npx *)"
+     --permission-mode acceptEdits --allowedTools "Read Glob Grep Edit Write Bash(git *)"
    ```
 
-   On Windows, add the same `PowerShell(...)` rules if your agent uses PowerShell. The script saves the output to `.verification/issue-<n>/run.json`, and commits that file on the branch after the pack's own commits. `run.json` holds the session's id, its turns, its tokens and its cost: it's how the check knows the run was headless.
-2. **Decide what it may do.** `--allowedTools` is the whole list of what the agent may run without asking, because nobody is there to ask. Start small, and add only what a run needed. Never use `--dangerously-skip-permissions` on your own machine. `--max-turns` and `--max-budget-usd` stop a run that's going wrong.
-3. **Decide what happens at a question.** With nobody to answer, your pack's stop rule ends the run at an unanswered `[NEEDS CLARIFICATION]`. Your spec's question was answered in week 2, so your pack should find the answer on the issue and carry on.
+   That `--allowedTools` is too short, on purpose: step 2 is where you find what's missing.
+
+   The script starts only on a clean tree, and writes the output outside the repo while the run goes on. Then it moves the output to `.verification/issue-<n>/run.json`, and commits that file on the branch after the pack's own commits. Don't redirect straight into `.verification/`: the redirect makes the file before `claude` starts, and your pack stops to ask about an untracked file on `main`. In Windows PowerShell 5.1, `>` also writes UTF-16, which the check can't read. `run.json` holds the session's id, its turns, its tokens and its cost: it's how the check knows the run was headless.
+2. **Find what it needs.** `--allowedTools` is the whole list of what the agent may run without asking, because nobody is there to ask: anything else is refused. The example allows only reading, editing and git, and your pack needs more. Run it on `<s>`, and read the refusals it prints from `run.json`'s `permission_denials`. For each one your pack needed, add the narrowest rule that covers it, and run again. Leave the rest refused. Expect several runs: the first refusal often stops the run within a minute.
+   - **Read the refusals even when the run says it delivered.** The agent may work around a refused command. Without block B's lock check there's no ledger row, and without `verify` there's no proof.
+   - **On Windows,** a refusal names the PowerShell tool, and a `Bash(...)` rule doesn't cover it: write a `PowerShell(...)` rule.
+   - **Never use `--dangerously-skip-permissions`** on your own machine. `--max-turns` and `--max-budget-usd` stop a run that's going wrong.
+
+   **Done when** a run on `<s>` ends with nothing refused that your pack needed.
+3. **Decide what happens at a question.** With nobody to answer, your pack's stop rule ends the run at an unanswered `[NEEDS CLARIFICATION]`. Your spec's question was answered on the issue in week 2, and since block A your pack reads the comments before it asks, so it should find that answer, say who gave it and where, and carry on. If it stops instead, that's block A's change not working: fix it before you freeze.
 4. **Freeze and run, twice.** Freeze a version that meets block B's **Done when**, and run it headless on `<s>` twice, clearing the last run's branch before each. Compare both runs' tokens, time and turns with your week 2 baseline (section 2D). The difference between your two runs is the noise: a change has to beat it to mean anything.
 5. **Say yes to its Reflection.** Your pack drafts the Reflection, but in a headless run nobody can say yes. Resume the session, `claude --resume <session_id from run.json>`, and say yes there.
 6. 📤 **Push one run** under a name of its own: `git push origin issue-<s>:headless-<s>`.
@@ -437,9 +449,11 @@ So far you've watched every run. A team runs its pack from a script or a pipelin
 
 One run proves one run. Block A changed `/grill-spec`: did the change work every time, and did it break anything that worked before? The [grill eval](examples/grill-eval/) answers that the way a unit test answers it for code. It runs the same tasks several times, each with headless `claude -p` and a fake `gh`, and grades every run with code.
 
-1. **Run the example as it is:** `python run_eval.py --variants none after --trials 1`. Read the table, and open one run's `stream.jsonl` to see what the graders read.
-2. **Eval your own grill.** Copy your week 2 `SKILL.md` to `skills/week-2/grill-spec/` and this week's to `skills/week-3/grill-spec/`, then run `python run_eval.py --variants week-2 week-3 --trials 3`. Week 3's should pass `someone-elses-spec` and still pass `your-own-spec`.
-3. **Add one task** of your own, with a fixture issue in `fixtures/issues.json` and a grader in code: for example a spec with two `[NEEDS CLARIFICATION]` items, or a criterion that reads two ways. Run both variants again.
+Work in your **apm-marketplace fork**, in `docs/examples/grill-eval/`: run every command below from that folder.
+
+1. **Run the example as it is:** `python run_eval.py --variants none after --trials 1`. Read the table, and open one run's `stream.jsonl` in `results/` to see what the graders read.
+2. **Eval your own grill.** Copy your week 2 `SKILL.md` to `skills/week-2/grill-spec/SKILL.md` and this week's to `skills/week-3/grill-spec/SKILL.md`, then run `python run_eval.py --variants week-2 week-3 --trials 3`. Week 3's should pass `someone-elses-spec` and still pass `your-own-spec`.
+3. **Add one task** of your own, in `tasks.json`, with a fixture issue in `fixtures/issues.json` and a grader in code, in `grade()` in `run_eval.py`: for example a spec with two `[NEEDS CLARIFICATION]` items, or a criterion that reads two ways. Run both variants again: 4 tasks × 2 variants × 3 trials is 24 runs.
 4. 📤 **Put the results table** in your pack's README, with the date, the model and the number of trials.
 
 **Write in `NOTES.md`:** section 3D: what the eval caught that one run wouldn't have, and your new task and its grader.
@@ -458,8 +472,8 @@ Each one builds on a block, and some earn a [badge](improving-your-pack.md#stret
 ### Sessions
 
 - **Monday:** the bottle draw, live. Why a rule in a prompt isn't a guard, the pack's architecture now and split into agents, a headless run, and a live eval of the grill, with and without its change. Everyone starts block A.
-- **Wednesday:** the drop-in. Bring an unanswered question on your bottle spec, or a hook that won't fire.
-- **Friday, 4pm:** the automated check, then feedback.
+- **Wednesday 23 December**, before the break: the drop-in. Bring an unanswered question on your bottle spec, or a hook that won't fire.
+- **Thursday 7 January, 4pm:** the automated check, then feedback.
 
 ### Checkpoint
 
@@ -496,7 +510,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 | A rule keeps getting skipped | Scripts and hooks | ⭐ [Deterministic code vs AI judgement](deterministic-vs-ai.md), [Claude Code hooks](https://code.claude.com/docs/en/hooks), the [split-pack example](examples/split-pack/) |
 | Runs get slow or expensive | Tokens, models and subagents | ⭐ [Tokens, cost and choosing models](tokens-and-models.md), [costs](https://code.claude.com/docs/en/costs), [subagents](https://code.claude.com/docs/en/sub-agents) |
 | Evaluating your grill | Evaluating agents | ⭐ The [grill eval example](examples/grill-eval/), [Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents), [vally](https://microsoft.github.io/vally/) and [waza](https://microsoft.github.io/waza/) |
-| Running your pack from a script | Headless runs | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless) |
+| Running your pack from a script | Headless runs | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), the [headless example](examples/headless/) |
 | Giving your pack a tool | MCP servers | ⭐ [Claude Code and MCP](https://code.claude.com/docs/en/mcp), [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) |
 | Choosing stretch goals | Reviewer agents, accessibility, mutation testing | [Stretch goals](improving-your-pack.md#stretch-goals) |
 | Before asking for a grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |
@@ -505,7 +519,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 
 - **Setup:** send the ready-to-start checklist a few days before week 1, and offer a drop-in session for anyone who gets stuck. Installing tools can take a whole session for some people.
 - **Weekly rhythm:** Monday's session sets the week's theme and goal. Wednesday is an open drop-in for anyone stuck or with questions. At 4pm on Friday, run the automated check on everyone's forks against the week's checkpoint, and send each person feedback on anything that doesn't look right, so they can align before the next week.
-- **The bottle draw:** run [`/bottle-draw`](../.claude/skills/bottle-draw/SKILL.md) live in week 3's Monday session. Do a dry run beforehand: it lists who's left out and why (Issues turned off, no grilled spec, no `issue-<s>` branch), so you can chase them. In the session, pick a seed with the room, show the chain, and post the copies with `--apply` and the same seed. Anyone who finishes week 2 late joins with a rerun of the draw for them. On Wednesday, answer any clarification still waiting for its author. In week 2, look over the specs at Friday's check: a spec that can't be proven is easier to fix before it's swapped.
+- **The bottle draw:** run [`/bottle-draw`](../.claude/skills/bottle-draw/SKILL.md) live in week 3's Monday session. Do a dry run beforehand: it lists who's left out and why (Issues turned off, no grilled spec, no `issue-<s>` branch), so you can chase them. In the session, pick a seed with the room, show the chain, and post the copies with `--apply` and the same seed. Anyone who finishes week 2 late joins with a rerun of the draw for them. At the week 3 drop-in, answer any clarification still waiting for its author. In week 2, look over the specs at Friday's check: a spec that can't be proven is easier to fix before it's swapped.
 - **Runtime evidence:** leave island-hopper's evidence recorder unpaced upstream: fixing it is part of week 2's block C. Have a fixed copy ready to show on Monday, and check at Friday's check that each fork's `main` has the fix and still passes `verify`.
 - **Pairing:** pair people at the start of week 4 for swapping reviewer agents. Week 3's bottle chain already has everyone checking someone else's work.
 - **Mystery issue:** post a small new spec at the start of week 4. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.

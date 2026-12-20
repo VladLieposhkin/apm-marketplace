@@ -187,7 +187,7 @@ class Regrade(unittest.TestCase):
             (root / "variants.json").write_text('["before", "after"]', encoding="utf-8")
             out = io.StringIO()
             with redirect_stdout(out):
-                ev.main(["--grade", str(root), "--tasks", "not-a-grill"])
+                ev.main(["--grade", str(root), "--tasks", "not-a-grill", "--quiet"])
             self.assertIn("| Task | before | after |", out.getvalue())
 
     def test_regrade_without_a_saved_order_falls_back_to_sorted(self):
@@ -197,8 +197,69 @@ class Regrade(unittest.TestCase):
                 self.make_run(root, f"not-a-grill--{v}--1")
             out = io.StringIO()
             with redirect_stdout(out):
-                ev.main(["--grade", str(root), "--tasks", "not-a-grill"])
+                ev.main(["--grade", str(root), "--tasks", "not-a-grill", "--quiet"])
             self.assertIn("| Task | after | before |", out.getvalue())
+
+
+class WalkThrough(unittest.TestCase):
+    """The eval says what it's doing on stderr: a screenful by default, every file with --explain."""
+
+    def regrade(self, *flags):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for variant, calls in [("before", []), ("after", [COMMENT])]:
+                run = root / f"someone-elses-spec--{variant}--1"
+                run.mkdir()
+                (run / "stream.jsonl").write_text(
+                    "\n".join(stream(GRILL, ("Bash", {"command": "gh issue view 7"}), result="What's criterion 4?")),
+                    encoding="utf-8")
+                (run / "gh-log.jsonl").write_text("\n".join(json.dumps(c) for c in calls), encoding="utf-8")
+            (root / "variants.json").write_text('["before", "after"]', encoding="utf-8")
+            out, err = io.StringIO(), io.StringIO()
+            with redirect_stdout(out), mock.patch.object(ev.sys, "stderr", err):
+                ev.main(["--grade", str(root), *flags])
+        return out.getvalue(), err.getvalue()
+
+    def test_by_default_it_is_a_screenful_of_short_lines(self):
+        out, said = self.regrade()
+        self.assertIn("✗ before #1  wrote nothing on GitHub, asked in the chat", said)
+        self.assertIn("             failed: asks-on-issue, mentions-author, one-question-posted", said)
+        self.assertIn('✓ after #1   commented on #7: "@alice', said)
+        self.assertIn("--explain", said)
+        self.assertNotIn("Step 4", said)
+        self.assertLess(len(said.splitlines()), 15)
+        body = [l for l in said.splitlines() if not l.startswith(("Re-grading", "Files:"))]  # a temp path here
+        self.assertTrue(all(len(line) <= 80 for line in body), said)
+        self.assertIn("| someone-elses-spec | ✗ 0/1 | ✓ 1/1 |", out)
+        self.assertNotIn("Failed checks", out)  # the lines above already say what failed
+        self.assertNotIn("your-own-spec", out)  # tasks with no runs are left out
+
+    def test_explain_names_each_run_and_the_files_its_grades_came_from(self):
+        out, said = self.regrade("--explain")
+        for text in ("Step 4", "Step 5", "someone-elses-spec--after--1", "1. Skill grill-spec",
+                     "2. gh issue view 7", "comment #7", "✓ asks-on-issue", "gh-log.jsonl", "summary.json"):
+            self.assertIn(text, said)
+        self.assertNotIn("Step 4", out)  # stdout keeps only the table
+        self.assertIn("| someone-elses-spec | ✗ 0/1 | ✓ 1/1 |", out)
+        self.assertIn("Failed checks", out)
+
+    def test_quiet_says_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "not-a-grill--after--1").mkdir()
+            err = io.StringIO()
+            with redirect_stdout(io.StringIO()), mock.patch.object(ev.sys, "stderr", err):
+                ev.main(["--grade", str(root), "--tasks", "not-a-grill", "--quiet"])
+        self.assertEqual(err.getvalue(), "")
+
+    def test_the_run_walk_through_names_every_file_a_run_touches(self):
+        err = io.StringIO()
+        with mock.patch.object(ev.sys, "stderr", err):
+            ev.explain_run(ev.Narrator("explain"), TASKS["someone-elses-spec"], "after", 1, Path("results/x"), "sonnet")
+        said = err.getvalue()
+        for text in ("AGENTS.md", "src/trip.ts", "skills/after/grill-spec/SKILL.md", "fake_gh.py",
+                     "issues.json", "gh-log.jsonl", "stream.jsonl", 'claude -p "Grill the spec in issue 7'):
+            self.assertIn(text, said)
 
 
 if __name__ == "__main__":
