@@ -17,7 +17,7 @@ $claude = (Get-Command claude -CommandType Application -ErrorAction Stop | Selec
 # Deliberately too little: your pack needs more than reading, editing and git. Run it, read what it was
 # refused (printed at the end), and add a rule for each command your pack needed. Nothing more.
 # On Windows the agent runs commands through its PowerShell tool, which Bash(...) rules don't cover.
-$tools = 'Read Glob Grep Edit Write Bash(git *) PowerShell(git *)'
+$tools = 'Read Glob Grep Edit Write Bash(git *) PowerShell(git *) PowerShell(gh issue view *) PowerShell(Test-Path *)'
 $argLine = ('-p "/deliver-item {0}" --output-format json --allowedTools "{1}" ' +
             '--permission-mode acceptEdits --max-turns 80 --max-budget-usd 5') -f $IssueNumber, $tools
 
