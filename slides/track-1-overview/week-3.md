@@ -916,10 +916,10 @@ Both run the agent through the GitHub Copilot SDK; neither has a Claude Code exe
 <div>
 
 <div class="dash-tiles">
-<div class="stat"><div class="k">Pass rate</div><div class="v">93%</div><div class="d">14 of 15 trials, v0.3.4</div></div>
-<div class="stat"><div class="k">pass^5</div><div class="v">67%</div><div class="d">tasks where all 5 trials pass</div></div>
-<div class="stat"><div class="k">Tokens per run</div><div class="v">48k</div><div class="d">▼ 12% on v0.3.3</div></div>
-<div class="stat"><div class="k">Turns per run</div><div class="v">14</div><div class="d">▲ 1 on v0.3.3</div></div>
+<div class="stat"><div class="k">Trials passed</div><div class="v">93%</div><div class="d">14 of 15 trials on v0.3.4</div></div>
+<div class="stat"><div class="k">Tasks passed every time</div><div class="v">67%</div><div class="d">2 of 3 tasks passed all 5 trials</div></div>
+<div class="stat"><div class="k">Tokens per run</div><div class="v">48k</div><div class="d">▼ 12% since v0.3.3</div></div>
+<div class="stat"><div class="k">Turns per run</div><div class="v">14</div><div class="d">▲ 1 since v0.3.3</div></div>
 </div>
 
 <div class="dash-panel dash-tasks">
@@ -963,11 +963,11 @@ Both run the agent through the GitHub Copilot SDK; neither has a Claude Code exe
 </div>
 </div>
 
-<div class="note" v-click>Read it top-down: the trend says a change broke something, the task table says where, pass^5 says how far you can rely on it, and tokens say what it costs.</div>
+<div class="note" v-click>0.3.3 broke both grill tasks. 0.3.4 fixed them, but "someone else's spec" still failed 1 trial in 5.</div>
 
 <!--
 ~1:00. The story in the numbers: 0.3.3 reworded the grill's "whose spec" step, and it stopped waiting after its question, so it guessed. The trend caught it; the table showed which tasks; 0.3.4 fixed it and cut tokens too.
-pass^5 is the share of tasks where all five trials pass: 2 of 3 here. It's the honest number for "can I rely on it", and it's always lower than the pass rate.
+"Tasks passed every time" is what eval papers call pass^k (pass^5 here): the share of tasks where all five trials pass, 2 of 3 here. It's the honest number for "can I rely on it", and it's never higher than the trial pass rate.
 -->
 
 ---
