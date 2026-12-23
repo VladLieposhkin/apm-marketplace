@@ -481,7 +481,7 @@ Each builds on a block, and each earns a badge if you leave the proof. Before yo
 
 **Do**
 1. **The mystery issue.** On Monday, your facilitator posts a new spec in island-hopper. Copy it into your fork, and run your pack on it headless, without changes. Note what broke, fix it in the pack, and run it again.
-2. **Make one bigger improvement**, such as giving your pack a tool through an MCP server you write ([🔌 Tool Maker](improving-your-pack.md#-automate-your-pack)), splitting `deliver-item` into skills (🧩 Modular), or an eval set for your pack (📈 Eval Runner).
+2. **Make one bigger improvement**, such as giving your pack a tool through an MCP server you write ([🔌 Tool Maker](improving-your-pack.md#-automate-your-pack)), splitting more of `deliver-item` into skills, or an eval set for your pack (📈 Eval Runner).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know. For any that earn a badge, check [where the proof goes](improving-your-pack.md#badges-and-how-to-prove-them) first.
 4. Bump your pack's version and push it to your fork's `main`, push the delivery branch, and ask for a grade ([README, step 7](../README.md#step-7-get-graded)): the grader reads your pack from your fork. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.

@@ -1,9 +1,10 @@
 # Improving your pack
 
-`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has three parts:
+`basic-delivery-pack` works, but it's one long set of instructions that trusts itself. This page has four parts:
 
 - **[Your pack and the project's `AGENTS.md`](#your-pack-and-the-projects-agentsmd)**: what belongs in your pack, and what the project tells the agent.
 - **[Required](#required-the-evidence-every-pack-must-leave)**: the evidence contract every pack must meet. This is what reviewers look for.
+- **[Badges](#badges-and-how-to-prove-them)**: what earns each one, and where to leave the proof.
 - **[Stretch goals](#stretch-goals)**: optional extras for when you want to go further. Pick whatever sounds fun.
 
 Two companion guides go deeper: [Deterministic code vs AI judgement](deterministic-vs-ai.md) and [Tokens, cost and choosing models](tokens-and-models.md). New to the topics? See [Resources](resources.md).
@@ -113,38 +114,137 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 | 8. Evidence | Commit the code and tests. Write the report, then commit the evidence folder and check it's all there. |
 | 9. Pull request and reflect | Draft the pull request description (open it only when the person says yes). Say what went well, what didn't, and what to change, and raise a Reflection issue. |
 
-## Stretch goals
+## Badges and how to prove them
 
-All optional. Each one is a small addition to your pack, and most are things professional teams do every day.
+There are 16 badges, worth 4 points each in your grade, for up to five. You can earn five of them by doing the core weeks. The other 11 are for [stretch goals](#stretch-goals).
 
-### Badges and how to prove them
+A badge needs proof the grader can open: doing the work isn't enough. The grader reads the delivery branch you ask to have graded, its Reflection issue, and your pack, so leave the proof there. Below, "evidence folder" means `.verification/issue-<n>/` on that branch.
 
-Some goals earn a badge, worth 4 points each in your grade, for up to five. A badge needs proof the grader can open: doing the work isn't enough. The grader reads the delivery branch you ask to have graded, its Reflection issue, and your pack, so leave the proof there. In the table, "evidence folder" means `.verification/issue-<n>/` on that branch.
+The grader scores against the [rubric](../.claude/skills/grade-pack/rubric.md#d-stretch-badges-20), which lists all 16 as "stretch badges". If this page and the rubric ever differ, the rubric is right.
+
+### Badges you earn in the core weeks
+
+You don't need to do anything extra for these. Check that the proof is in the delivery you ask to have graded.
+
+| Badge | What earns it | Where to leave the proof | Covered in |
+| --- | --- | --- | --- |
+| 📐 Spec Driven | `plan.md` and `tasks.md` came before the code, and the `[NEEDS CLARIFICATION]` item was raised with the person | Git history or `ledger.md` shows the order. A `ledger.md` row shows the question, who answered it and where | [Week 1, block D](curriculum.md#d-make-it-yours-2-hours) |
+| 🧩 Modular | `/deliver-item` uses two or more skills, or a skill and an agent, such as the test designer. `/grill-spec` doesn't count | Your pack: each one listed under `includes:` in `apm.yml` | [Week 3, block B](curriculum.md#b-split-and-lock-2-hours) |
+| 🧪 Test First | The new tests failed before the code was written | Git history (a tests-only commit before the code) or a `ledger.md` row with the failing run | [Week 3, block B](curriculum.md#b-split-and-lock-2-hours) |
+| ⚙️ Deterministic Guard | Your pack ships a Python check or a hook that enforces a rule, such as the tests lock, and it ran | Your pack: the check. `ledger.md`: its output from the run | [Week 3, block B](curriculum.md#b-split-and-lock-2-hours) |
+| 🤖 Headless | Your pack delivered an issue without the chat window (`claude -p` or the Agent SDK) | The script in your pack, and the run's output (`run.json`) in the evidence folder | [Week 3, block C](curriculum.md#c-run-it-headless-1-hour-15-minutes) |
+
+### Stretch badges
+
+Pick the ones that sound useful or fun. Each is explained below the table. The examples and their numbers are made up.
 
 | Badge | What earns it | Where to leave the proof |
 | --- | --- | --- |
-| 🧩 Modular | `/deliver-item` uses two or more skills, or a skill and an agent. `/grill-spec` doesn't count | Your pack: each one listed under `includes:` in `apm.yml` |
-| 🕵️ Second Opinion | A reviewer agent or skill checked the diff or the report | Evidence folder: the reviewer's findings, for example in `review.md` |
-| 🧪 Test First | The new tests failed before the code was written | Git history (tests committed before the code) or a `ledger.md` row with the failing run |
-| 🦷 Bite Proof | The tests fail when the feature is removed, or mutation testing shows the same | Evidence folder: the failing output, for example in `bite-proof.log`. Then restore the feature, so `verify` passes again |
-| ♿ Accessibility Scout | An automated accessibility scan ran | Evidence folder: the scan's results |
-| 🚢 Smooth Sailing | Conventional commit messages, and a drafted pull request description with `Closes #<n>` | Git history, and the draft in the evidence folder |
-| 📊 Data Ready | A `report.json` that matches `report.md` | Evidence folder: `report.json` |
-| 📈 Eval Runner | You ran your pack on a set of two or more practice issues, at least twice, such as before and after a change | Reflection issue or your pack's README: a table of criteria met, tokens and time for each issue |
-| 🎙️ Narrated | A video has a voiceover that goes criterion by criterion, in step with the screen, and claims nothing the video doesn't show | Evidence folder: the video, cited in the criteria table |
-| 🧹 Tidy Deckhand | Servers were stopped and the working tree was left clean | `ledger.md`: a row with the check and its result |
-| 🎭 Personality | Your pack has a distinct, fun voice, and the evidence stays factual | Your pack's skills, and the run's output |
-| 📐 Spec Driven | `plan.md` and `tasks.md` came before the code, and the `[NEEDS CLARIFICATION]` item was raised with the person | Git history or `ledger.md` shows the order, and a `ledger.md` row shows the question |
-| ⚙️ Deterministic Guard | Your pack ships a Python check or a hook that enforces a rule, and it ran | Your pack: the check. Evidence folder: its output, or a `ledger.md` row |
-| 🪙 Token Wise | Token use is recorded, and either compared with an earlier version or used to explain a model choice for a step | Reflection issue: the numbers and the comparison |
-| 🤖 Headless | Your pack delivered an issue without the chat window (`claude -p` or the Agent SDK) | The script in your pack, and the run's output (`run.json`) in the evidence folder |
-| 🔌 Tool Maker | Your pack uses an MCP server you wrote | The server's code in your pack, or linked from its README. `ledger.md` or the run's output shows the call |
+| 🕵️ [Second Opinion](#second-opinion) | A reviewer agent or skill checked the diff or the report | Evidence folder: the reviewer's findings, for example in `review.md` |
+| 🦷 [Bite Proof](#bite-proof) | The tests fail when the feature is removed, or mutation testing shows the same | Evidence folder: the failing output, for example in `bite-proof.log`. Then restore the feature, so `verify` passes again |
+| ♿ [Accessibility Scout](#accessibility-scout) | An automated accessibility scan ran | Evidence folder: the scan's results |
+| 🚢 [Smooth Sailing](#smooth-sailing) | Conventional commit messages, and a drafted pull request description with `Closes #<n>` | Git history, and the draft in the evidence folder |
+| 📊 [Data Ready](#data-ready) | A `report.json` that matches `report.md` | Evidence folder: `report.json` |
+| 📈 [Eval Runner](#eval-runner) | You ran your pack on a set of two or more practice issues, at least twice, such as before and after a change | Reflection issue or your pack's README: a table of criteria met, tokens and time for each issue |
+| 🎙️ [Narrated](#narrated) | A video has a voiceover that goes criterion by criterion, in step with the screen, and claims nothing the video doesn't show | Evidence folder: the video, cited in the criteria table |
+| 🧹 [Tidy Deckhand](#tidy-deckhand) | Servers were stopped and the working tree was left clean | `ledger.md`: a row with the check and its result |
+| 🎭 [Personality](#personality) | Your pack has a distinct, fun voice, and the evidence stays factual | Your pack's skills, and the run's output |
+| 🪙 [Token Wise](#token-wise) | Token use is recorded, and either compared with an earlier version or used to explain a model choice for a step | Reflection issue: the numbers and the comparison |
+| 🔌 [Tool Maker](#tool-maker) | Your pack uses an MCP server you wrote | The server's code in your pack, or linked from its README. `ledger.md` or the run's output shows the call |
 
-The grader scores against the [rubric](../.claude/skills/grade-pack/rubric.md#d-stretch-badges-20). If this table and the rubric ever differ, the rubric is right.
+#### Second Opinion
+
+- **Why:** the agent that did the work tends to believe its own report. A reviewer that never saw the work has only the evidence to go on.
+- **Do:** add an agent that gets the diff and `report.md`, and nothing else from the run. Ask it to try to **disprove** each `Met`: does the cited test, screenshot or log line really show what the criterion says? If it finds a real problem, fix it, then run `verify` and write the report again.
+- **Good proof:** a `review.md` with one line per criterion, saying agree or disagree and why, and what you did about each disagreement. "Looks good" isn't a finding.
+
+#### Bite Proof
+
+- **Why:** a test that still passes without the feature isn't testing it.
+- **Do:** once the delivery is committed, take out the **behaviour** but keep the files: for example, make the Copy button do nothing. Run the tests and save the output, then undo the change with `git restore src` and run `verify` again. In island-hopper, use `npm run test` and `npm run test:e2e` for the failing run, because `verify` stops at the first problem, which might only be lint. Mutation testing does the same thing automatically, with many small breaks.
+- **Good proof:** a `bite-proof.log` where the new tests fail on what they check, such as "expected 'Copied'". An import or build error only proves that a file is missing.
+
+#### Accessibility Scout
+
+- **Why:** some accessibility problems, such as a missing label or low contrast, are easy to miss by eye and easy for a tool to find.
+- **Do:** scan the page in a browser test with [`@axe-core/playwright`](https://playwright.dev/docs/accessibility-testing), at the moment your feature is on screen. It's a new development dependency, so have your pack ask before adding it.
+- **Good proof:** the scan's results saved in the evidence folder, such as `axe.json`, with the number of violations in `report.md`. A clean scan doesn't prove the page is accessible, so don't claim that it does.
+
+#### Smooth Sailing
+
+- **Why:** clear commits and a ready pull request let a reviewer follow the work without asking you.
+- **Do:** start each commit message with its type, such as `test: cover postcard copy` and then `feat: add trip postcard`. Have your pack draft the pull request description, and open the pull request only if you say yes.
+- **Good proof:** every commit on the branch follows the format, and a `pull-request.md` has a summary, the criteria table, links to the evidence and `Closes #<n>`.
+
+#### Data Ready
+
+- **Why:** a script can check or compare JSON. It can't reliably read a report written for people.
+- **Do:** have your pack write `report.json` next to `report.md`, with the same run details and one entry per criterion. Generate one from the other, or check them with a script, so they can't disagree.
+- **Good proof:** the same criteria, results and evidence in both files. The shape is up to you, for example:
+
+```json
+{
+  "issue": 12,
+  "pack": "ada-delivery-pack",
+  "version": "0.3.4",
+  "criteria": [
+    { "id": 2, "result": "Met", "type": "test", "evidence": "tests/component/Postcard.test.tsx" }
+  ]
+}
+```
+
+#### Eval Runner
+
+- **Why:** one good run can be luck. Running the same issues before and after a change shows whether the change helped, and whether it broke something else.
+- **Do:** write two or more practice issues in the starter issue's style. Run your pack on all of them, change **one** thing in the pack, and run them all again. This tests whole deliveries. The [grill eval](examples/grill-eval/) in week 3's block D tests one skill, so it doesn't count on its own.
+- **Good proof:** a table with a row for each issue in each version, and a sentence on what you concluded:
+
+```markdown
+| Pack version | Issue | Criteria met | Tokens | Time |
+| --- | --- | --- | --- | --- |
+| 0.3.3 | #14 | 5 of 7 | 410k | 19 min |
+| 0.3.4 | #14 | 7 of 7 | 365k | 16 min |
+```
+
+#### Narrated
+
+- **Why:** a voice tells the viewer what to look for, so they can check the claim as they watch.
+- **Do:** turn each caption into speech with a text-to-speech tool and add it to the video with `ffmpeg`, or record it yourself. Say which criterion is on screen and what is happening. Then watch it once with the sound on, and check that the words and the picture match.
+- **Good proof:** the criteria table cites the narrated video. If the voice says "copied" before the page does, or mentions something the video never shows, it's a false claim.
+
+#### Tidy Deckhand
+
+- **Why:** a leftover server can make the next run fail or test an old build, and stray files can end up in someone's commit.
+- **Do:** at the end of the run, stop every server your pack started, and check that nothing is left. In island-hopper, port 4173 should be free. After the last commit, `git status --short` should print nothing.
+- **Good proof:** a `ledger.md` row with what was checked and what it showed, such as "Port 4173 free. `git status --short`: only this ledger, committed next". "Cleaned up" doesn't show anything.
+
+#### Personality
+
+- **Why:** it's fun, and it's good practice at controlling tone without losing accuracy.
+- **Do:** give your pack a voice in its skills, and say where it applies, such as messages and the final summary. Tell it to keep results, test names and numbers plain.
+- **Good proof:** the voice is easy to spot in the run, and the facts are still exact. "Land ho! Criterion 2 is Met: `Postcard.test.tsx` passed" works. "All shipshape!" with no evidence doesn't.
+
+#### Token Wise
+
+- **Why:** you can only make a pack cheaper on purpose if you measure it.
+- **Do:** record the tokens for each run, from `/usage` or `run.json`. Then do one of these:
+  - **Compare versions:** the same issue on two versions of your pack, and what made the difference.
+  - **Choose a model for a step:** for example, `model: haiku` for the agent that writes the report, because it only reorganises facts that are already in the logs. See [Tokens, cost and choosing models](tokens-and-models.md).
+- **Good proof:** in your Reflection issue, the numbers and the reason. For example: "Moving the report to Haiku cut the cost from $1.90 to $1.55, and all 7 criteria were still Met". Cheaper but worse isn't a saving, so give the results too.
+
+#### Tool Maker
+
+- **Why:** a tool gives your pack one exact way to do a job, so it doesn't work out its own way each time.
+- **Do:** write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) with one useful tool, such as one that checks the evidence folder and returns what's missing. Register it in the project's `.mcp.json`, and tell your skill when to call it.
+- **Good proof:** `ledger.md` or the run's output shows the call and what came back, and the server's code is in your pack or linked from its README. Someone else's MCP server doesn't count.
+
+## Stretch goals
+
+All optional. Each one is a small addition to your pack, and most are things professional teams do every day. Some earn a [stretch badge](#stretch-badges), if you leave the proof.
 
 ### 🧩 Build it better
 
-- **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`. It earns 🧩 Modular. `/grill-spec` doesn't count, because it isn't part of the delivery.
+- **Split out more stages.** Week 3 gave the tests their own agent. Do the same for others, such as `read-issue`, `verify`, `write-evidence` or `reflect`, each as its own skill, and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`.
 - **Add a reviewer agent.** A second agent reads only the diff and the report, and challenges every claim.
 - **Try it on another repository.** Write an `AGENTS.md` for another repository you know, such as a small backend or a client project, and see whether your pack delivers an issue there without changes.
 - **Add human checkpoints.** Pause for approval after the plan, and again before anything leaves the machine.
@@ -152,7 +252,6 @@ The grader scores against the [rubric](../.claude/skills/grade-pack/rubric.md#d-
 
 ### 🧪 Test like a pro
 
-- **Tests first, provably.** The process already says tests first. Make it checkable: commit the failing tests before the code, so git history shows them failing (the 🧪 Test First badge). A test that has never failed might not test anything.
 - **Prove the tests bite.** Temporarily remove the feature and show the tests fail. Or go further with mutation testing ([Stryker](https://stryker-mutator.io/) supports Vitest).
 - **Given / When / Then.** Turn each criterion into a behaviour scenario, then into a test.
 - **Changed-line coverage.** Show that the new code is covered, rather than chasing a total percentage.
@@ -172,8 +271,8 @@ Make the screenshots and video easy to check. island-hopper's `npm run evidence`
 
 ### ⚙️ Make rules deterministic
 
-- **Python checks.** Move yes-or-no checks (evidence committed, title format, tests not skipped) into scripts. See [Deterministic code vs AI judgement](deterministic-vs-ai.md).
-- **Hooks.** Ship a Claude Code hook in `.apm/hooks/` so a rule runs whether or not the agent remembers it. Start from the [evidence hook example](examples/evidence-hook/).
+- **More Python checks.** Week 3 locked the tests with a script. Move other yes-or-no checks (evidence committed, title format, tests not skipped) into scripts too. See [Deterministic code vs AI judgement](deterministic-vs-ai.md).
+- **A second hook.** Add another Claude Code hook in `.apm/hooks/`, for a rule the tests lock doesn't cover. The [evidence hook example](examples/evidence-hook/) stops the agent finishing without its evidence.
 - **Constrain the output.** Ask for a fixed table or JSON shape, then validate it with code.
 - **Run it twice.** Deliver the same issue twice and compare. What changed is where you need a rule.
 
@@ -188,9 +287,8 @@ See [Tokens, cost and choosing models](tokens-and-models.md).
 
 ### 🤖 Automate your pack
 
-Bigger improvements, for week 4: ways to run, check and extend your pack with more than a prompt.
+Bigger improvements, for week 4: ways to check and extend your pack with more than a prompt.
 
-- **Run it headless.** Write a small script that runs your pack on your own machine without the chat window, with [`claude -p`](https://code.claude.com/docs/en/headless). Point it at your practice issues, so you can re-run the whole set after every change and compare the results without sitting through each run (the 🤖 Headless badge). Two things to decide: which tools it may use (`--allowedTools`), and what it does with the `[NEEDS CLARIFICATION]` question when there's nobody to ask. Recording it as an open question in the report is better than guessing.
 - **Give your pack a tool with MCP.** Write a small [MCP server](https://modelcontextprotocol.io/docs/develop/build-server) in Python or TypeScript that does one job well for your pack, such as reading `AGENTS.md`, checking the evidence or validating `report.json`. Register it in the project's `.mcp.json` (see [Claude Code and MCP](https://code.claude.com/docs/en/mcp)), and show in the evidence that the pack used it (the 🔌 Tool Maker badge).
 - **An LLM-as-judge check.** Add a step where a separate model call scores each criterion's evidence against the spec, and records its verdict next to the pack's own. Where do they disagree?
 
