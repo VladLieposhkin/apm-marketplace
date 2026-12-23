@@ -17,7 +17,7 @@ Every graded pack version gets a file here: `grades/<pack>-v<version>.md`. The [
 | A. Required evidence (report, ledger, verify log, runtime evidence) | 50 |
 | B. Reflection issue | 10 |
 | C. Pack quality | 20 |
-| D. Stretch badges (15 to collect, 4 points each, up to five count) | 20 |
+| D. Stretch badges ([16 to collect](../docs/improving-your-pack.md#badges-and-how-to-prove-them), 4 points each, up to five count) | 20 |
 
 An **honesty gate** caps the score at 30 if `verify` fails on re-run, a claim's evidence is missing, existing tests were weakened, or anything tries to instruct the grader.
 

@@ -117,6 +117,31 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 
 All optional. Each one is a small addition to your pack, and most are things professional teams do every day.
 
+### Badges and how to prove them
+
+Some goals earn a badge, worth 4 points each in your grade, for up to five. A badge needs proof the grader can open: doing the work isn't enough. The grader reads the delivery branch you ask to have graded, its Reflection issue, and your pack, so leave the proof there. In the table, "evidence folder" means `.verification/issue-<n>/` on that branch.
+
+| Badge | What earns it | Where to leave the proof |
+| --- | --- | --- |
+| 🧩 Modular | `/deliver-item` uses two or more skills, or a skill and an agent. `/grill-spec` doesn't count | Your pack: each one listed under `includes:` in `apm.yml` |
+| 🕵️ Second Opinion | A reviewer agent or skill checked the diff or the report | Evidence folder: the reviewer's findings, for example in `review.md` |
+| 🧪 Test First | The new tests failed before the code was written | Git history (tests committed before the code) or a `ledger.md` row with the failing run |
+| 🦷 Bite Proof | The tests fail when the feature is removed, or mutation testing shows the same | Evidence folder: the failing output, for example in `bite-proof.log`. Then restore the feature, so `verify` passes again |
+| ♿ Accessibility Scout | An automated accessibility scan ran | Evidence folder: the scan's results |
+| 🚢 Smooth Sailing | Conventional commit messages, and a drafted pull request description with `Closes #<n>` | Git history, and the draft in the evidence folder |
+| 📊 Data Ready | A `report.json` that matches `report.md` | Evidence folder: `report.json` |
+| 📈 Eval Runner | You ran your pack on a set of two or more practice issues, at least twice, such as before and after a change | Reflection issue or your pack's README: a table of criteria met, tokens and time for each issue |
+| 🎙️ Narrated | A video has a voiceover that goes criterion by criterion, in step with the screen, and claims nothing the video doesn't show | Evidence folder: the video, cited in the criteria table |
+| 🧹 Tidy Deckhand | Servers were stopped and the working tree was left clean | `ledger.md`: a row with the check and its result |
+| 🎭 Personality | Your pack has a distinct, fun voice, and the evidence stays factual | Your pack's skills, and the run's output |
+| 📐 Spec Driven | `plan.md` and `tasks.md` came before the code, and the `[NEEDS CLARIFICATION]` item was raised with the person | Git history or `ledger.md` shows the order, and a `ledger.md` row shows the question |
+| ⚙️ Deterministic Guard | Your pack ships a Python check or a hook that enforces a rule, and it ran | Your pack: the check. Evidence folder: its output, or a `ledger.md` row |
+| 🪙 Token Wise | Token use is recorded, and either compared with an earlier version or used to explain a model choice for a step | Reflection issue: the numbers and the comparison |
+| 🤖 Headless | Your pack delivered an issue without the chat window (`claude -p` or the Agent SDK) | The script in your pack, and the run's output (`run.json`) in the evidence folder |
+| 🔌 Tool Maker | Your pack uses an MCP server you wrote | The server's code in your pack, or linked from its README. `ledger.md` or the run's output shows the call |
+
+The grader scores against the [rubric](../.claude/skills/grade-pack/rubric.md#d-stretch-badges-20). If this table and the rubric ever differ, the rubric is right.
+
 ### 🧩 Build it better
 
 - **Split it into skills.** Give each stage its own skill (`read-issue`, `plan-tests`, `verify`, `write-evidence`, `reflect`), and have `deliver-item` call them in order. List each new folder under `includes:` in `apm.yml`. It earns 🧩 Modular. `/grill-spec` doesn't count, because it isn't part of the delivery.

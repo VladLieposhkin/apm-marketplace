@@ -315,7 +315,7 @@ Week 1's videos run too fast to follow, and a video nobody can follow proves not
 6. **Watch your own video.** Does each frame show what its caption claims?
 7. **Keep the tests.** A video shows it worked once; a test shows it keeps working. A row with only runtime evidence says why no test can do the job.
 
-🎙️ **Stretch: add a voiceover.** Optional, for extra points. Have your pack turn each caption into speech with a text-to-speech tool and add it to the video with `ffmpeg`, or record it yourself. It goes criterion by criterion, in step with what's on screen, and never says more than the video shows: narration ahead of the frame is a false `Met`. It earns the [🎙️ Narrated](improving-your-pack.md#stretch-goals) badge.
+🎙️ **Stretch: add a voiceover.** Optional, for extra points. Have your pack turn each caption into speech with a text-to-speech tool and add it to the video with `ffmpeg`, or record it yourself. It goes criterion by criterion, in step with what's on screen, and never says more than the video shows: narration ahead of the frame is a false `Met`. It earns the 🎙️ Narrated badge: see [how to prove it](improving-your-pack.md#badges-and-how-to-prove-them).
 
 **Write in `NOTES.md`:** section 2C: how long the example video was before and after your fix, and one thing your feature's video showed that the tests didn't, or the other way round.
 
@@ -457,7 +457,7 @@ One run proves one run. Did block A's change to `/grill-spec` work every time, a
 
 ### Stretch goals that fit this week
 
-Each builds on a block, and each earns a [badge](improving-your-pack.md#stretch-goals):
+Each builds on a block, and each earns a badge if you leave the proof. Before you start one, check [what earns the badge and where the proof goes](improving-your-pack.md#badges-and-how-to-prove-them):
 
 - **Prove the tests bite** (🦷 Bite Proof): after block B, remove the feature and show the locked tests fail.
 - **Eval the whole pack, not just the grill** (📈 Eval Runner): block D's eval tested one skill, your grill. This one tests full deliveries. Write two practice issues in the starter issue's style, and run your headless script on both. Change your pack, run both again, and compare criteria met, tokens and time.
@@ -482,7 +482,7 @@ Each builds on a block, and each earns a [badge](improving-your-pack.md#stretch-
 **Do**
 1. **The mystery issue.** On Monday, your facilitator posts a new spec in island-hopper. Copy it into your fork, and run your pack on it headless, without changes. Note what broke, fix it in the pack, and run it again.
 2. **Make one bigger improvement**, such as giving your pack a tool through an MCP server you write ([🔌 Tool Maker](improving-your-pack.md#-automate-your-pack)), splitting `deliver-item` into skills (🧩 Modular), or an eval set for your pack (📈 Eval Runner).
-3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know.
+3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know. For any that earn a badge, check [where the proof goes](improving-your-pack.md#badges-and-how-to-prove-them) first.
 4. Bump your pack's version and push it to your fork's `main`, push the delivery branch, and ask for a grade ([README, step 7](../README.md#step-7-get-graded)): the grader reads your pack from your fork. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
