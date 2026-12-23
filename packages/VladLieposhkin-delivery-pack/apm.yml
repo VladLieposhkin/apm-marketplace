@@ -1,5 +1,5 @@
 name: VladLieposhkin-delivery-pack
-version: 0.4.0
+version: 0.4.1
 description: "A simple /deliver-item skill: reads a GitHub issue, implements it with tests, runs the project verify command from AGENTS.md and saves evidence."
 author: Vlad Lieposhkin
 license: MIT
@@ -12,3 +12,4 @@ includes:
   - .apm/skills/grill-spec/
   - .apm/agents/
   - .apm/hooks/
+  - scripts/
