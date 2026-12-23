@@ -118,9 +118,9 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 
 There are 16 badges, worth 4 points each in your grade, for up to five. You can earn five of them by doing the core weeks. The other 11 are for [stretch goals](#stretch-goals).
 
-A badge needs proof the grader can open: doing the work isn't enough. When you [ask for a grade](../README.md#step-7-get-graded), you send a link to one delivery branch. The grader reads only these three places, so leave the proof in one of them:
+A badge needs proof the grader can open: doing the work isn't enough. Only one delivery is [graded](../README.md#step-7-get-graded): in week 4 that's the mystery issue's, unless you send a link to a different one. The grader reads only these three places, so leave the proof in one of them:
 
-- **Your delivery:** that one `issue-<n>` branch, in your **island-hopper** fork. Proof on any other branch isn't counted. In week 4, choose the mystery issue's branch if you can.
+- **Your delivery:** that one `issue-<n>` branch, in your **island-hopper** fork. Proof on any other branch isn't counted.
 - **Your pack:** `main` in your **apm-marketplace** fork.
 - **Your Reflection issue** for the pack version being graded. The grader finds it by [its title](#reflection-issues), so the version there must match.
 

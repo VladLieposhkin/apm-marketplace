@@ -482,13 +482,13 @@ Each builds on a block, and each earns a badge if you leave the proof. Before yo
 **Goal:** see if your pack works on something it wasn't built for, make one bigger improvement, get graded, and share what you learned. Most of the week is yours to choose.
 
 **Do**
-1. **The mystery issue.** On Monday, your facilitator posts a new spec in island-hopper. Copy it into your fork, and run your pack on it headless, without changes. Note what broke, fix it in the pack, and run it again.
+1. **The mystery issue.** On Monday, your facilitator posts a new spec in island-hopper. Copy it into your fork, and keep its title, which starts with `Mystery:`: the grader finds your delivery by it. Run your pack on it headless, without changes. Note what broke, fix it in the pack, clear that run as in week 3's block B, and run it again.
 2. **Make one bigger improvement**, such as giving your pack a tool through an MCP server you write ([🔌 Tool Maker](improving-your-pack.md#-automate-your-pack)), splitting more of `deliver-item` into skills, or an eval set for your pack (📈 Eval Runner).
 3. Pick at least three more [stretch goals](improving-your-pack.md#stretch-goals): for example a reviewer agent, labelled screenshots and video, an evidence gallery, `report.json`, an accessibility scan, or trying it on another repository you know. For any that earn a badge, check [where the proof goes](improving-your-pack.md#badges-and-how-to-prove-them) first.
-4. Bump your pack's version and push it to your fork's `main`, push the delivery branch, and ask for a grade ([README, step 7](../README.md#step-7-get-graded)): the grader reads your pack from your fork. Grade it on the mystery issue's delivery if you can: it shows your pack works on something it wasn't built for.
+4. **Push for your grade** ([README, step 7](../README.md#step-7-get-graded)). Push the final version of your pack to your fork's `main`, and the mystery issue delivery **that version** made to `issue-<n>`. If you change the pack again, run it again. There's nothing to send: we find the delivery in your fork. If you can't finish the mystery issue, send us the link to the delivery you want graded instead.
 5. **Demo day:** 10 to 15 minutes each. Show one run, one thing that went wrong and how you fixed it in the pack, your eval results, your bigger improvement, and your grade.
 
-**Checkpoint:** your final version is on your fork's `main` and you've asked for a grade. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
+**Checkpoint:** your final version is on your fork's `main`, and its delivery of the mystery issue is on `issue-<n>` in your island-hopper fork. Once the grade is merged, your pack's newest score shows on the [leaderboard](../LEADERBOARD.md).
 
 ## Skills to pick up along the way
 
@@ -510,7 +510,7 @@ Read each one when you reach the moment in the first column, not before. Starred
 | Running your pack from a script | Headless runs | ⭐ [Run Claude Code programmatically](https://code.claude.com/docs/en/headless), the [headless example](examples/headless/) |
 | Giving your pack a tool | MCP servers | ⭐ [Claude Code and MCP](https://code.claude.com/docs/en/mcp), [build an MCP server](https://modelcontextprotocol.io/docs/develop/build-server) |
 | Choosing stretch goals | Reviewer agents, accessibility, mutation testing | [Stretch goals](improving-your-pack.md#stretch-goals) |
-| Before asking for a grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |
+| Before you push for your grade | How you'll be scored | [How grading works](../grades/README.md), [rubric](../.claude/skills/grade-pack/rubric.md) |
 
 ## For facilitators
 
@@ -519,8 +519,8 @@ Read each one when you reach the moment in the first column, not before. Starred
 - **The bottle draw:** run [`/bottle-draw`](../.claude/skills/bottle-draw/SKILL.md) live in week 3's Monday session. Do a dry run beforehand: it lists who's left out and why (Issues turned off, no grilled spec, no `issue-<s>` branch), so you can chase them. In the session, pick a seed with the room, show the chain, and post the copies with `--apply` and the same seed. Anyone who finishes week 2 late joins with a rerun of the draw for them. At the week 3 drop-in, answer any clarification still waiting for its author. In week 2, look over the specs at Friday's check: a spec that can't be proven is easier to fix before it's swapped.
 - **Runtime evidence:** leave island-hopper's evidence recorder unpaced upstream: fixing it is part of week 2's block C. Have a fixed copy ready to show on Monday, and check at Friday's check that each fork's `main` has the fix and still passes `verify`.
 - **Pairing:** pair people at the start of week 4 for swapping reviewer agents. Week 3's bottle chain already has everyone checking someone else's work.
-- **Mystery issue:** post a small new spec at the start of week 4. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
-- **Grading:** grade at the end of week 4. `/grade-pack` reads the pack from the participant's fork's `main`: participants never open a pull request. Until then, Friday's automated checks give the feedback.
+- **Mystery issue:** post a small new spec at the start of week 4, titled `Mystery: <feature>`: `/grade-pack` finds each person's copy by that prefix. Include one `[NEEDS CLARIFICATION]`, which the 📐 Spec Driven badge needs, and answer it on people's copies when they ask. Keep it the same size and style as the starter issue, and keep it out of sight until then, so packs can't be tuned to it.
+- **Grading:** grade at the end of week 4, with `/grade-pack <github-user>` for each person. It finds their mystery issue delivery, and says what's missing if it can't. For a different delivery, use `/grade-pack <pack> <branch-link>`. Either way it reads the pack from the participant's fork's `main`: participants never open a pull request. Until then, Friday's automated checks give the feedback.
 - **Staffed mid-course?** Bench engineers may join a project before the end. Whatever they've finished stays useful: their pack, its notes and their reflections show what they can do. Grade their latest version before they go, if you can.
 - **End of the course:** copy each finished pack in from its fork, and list them all in the marketplace in one commit ([README, step 6](../README.md#step-6-share-your-pack)), so they can be installed by name afterwards.
 - **Prizes, if you like:** top of the leaderboard, Thriftiest (best result with the fewest tokens), Best Reflection and Best Bottle (the spec whose criteria were clearest to prove).

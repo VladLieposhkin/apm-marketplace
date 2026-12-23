@@ -5,8 +5,8 @@ Every graded pack version gets a file here: `grades/<pack>-v<version>.md`. The [
 ## How a pack is graded
 
 1. You deliver an island-hopper issue with your pack, and commit the [required evidence](../docs/improving-your-pack.md#required-the-evidence-every-pack-must-leave) on a branch in your fork.
-2. You push the delivery branch, raise a Reflection issue, and push this version of your pack to your apm-marketplace fork's `main`. Then ask a maintainer for a grade, giving them your pack name, its version and the link to your delivery branch.
-3. A maintainer runs `/grade-pack <pack> <branch-link>` in this repository. It reads your pack from your fork's `main`. The skill lives in [`.claude/skills/grade-pack/`](../.claude/skills/grade-pack/).
+2. You push the delivery branch, raise a Reflection issue, and push this version of your pack to your apm-marketplace fork's `main`. In week 4, that's your delivery of the mystery issue, on `issue-<n>`. There's nothing to send, unless you want a different delivery graded: then send a maintainer the link to its branch.
+3. A maintainer runs `/grade-pack <github-user>` in this repository. It finds the issue on your island-hopper fork whose title starts with `Mystery:`, and its `issue-<n>` branch. For a different delivery, they run `/grade-pack <pack> <branch-link>`. The skill reads your pack from your fork's `main`. The skill lives in [`.claude/skills/grade-pack/`](../.claude/skills/grade-pack/).
 4. The skill checks the evidence, re-runs the project's verify command (from its `AGENTS.md` adapter) on your delivery, scores it against the [rubric](../.claude/skills/grade-pack/rubric.md), and opens a pull request titled `Grade: <pack> v<version>`.
 5. A maintainer reviews the grade and merges it. Your pack appears on the leaderboard.
 
