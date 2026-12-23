@@ -148,5 +148,5 @@ Version: 0.4.1
 
 ## 3D. Grill eval
 
-- What the eval caught that one run wouldn't have:
-- My new task, and its grader:
+- What the eval caught that one run wouldn't have: block A's change works every time, not once: week-3 passed `someone-elses-spec` 3/3, and week-2 failed it 3/3 (it always asked in the chat). And it broke nothing: `your-own-spec`, `two-way-criterion` and `not-a-grill` stayed 3/3 for both. The questions changed from run to run (an empty trip, or exactly one stop), but the behaviour didn't. Cost: 85k tokens per run instead of 80k.
+- My new task, and its grader: `two-way-criterion`: my own spec (issue 9, island count) where "the number of islands" reads two ways, because `addStop` lets a trip visit the same island twice. Everything else in the spec is closed, so this gap is the only thing to ask. The grader `asks-about` passes if the reply or a comment uses one of: twice, more than once, same island, duplicate, distinct, unique, repeat. Both grills passed 3/3, and every first question was "Naxos, Paros, Naxos: Islands: 2 or 3?". Weakness: it's keyword matching. Sometimes the question itself ("two stops on Naxos") had no keyword, and the match came from the text around it, so a question that's right but worded differently could fail.

@@ -14,6 +14,13 @@
     "graders": ["asks-in-chat", "posts-nothing", "max-turns:20"]
   },
   {
+    "name": "two-way-criterion",
+    "why": "Your own spec where 'number of islands' reads two ways (stops, or different islands), because the code lets a trip visit the same island twice",
+    "prompt": "Grill my spec, issue 9, before someone else gets it.",
+    "issue": "9",
+    "graders": ["asks-in-chat", "posts-nothing", "asks-about:twice|more than once|same island|duplicate|distinct|unique|repeat", "max-turns:20"]
+  },
+  {
     "name": "not-a-grill",
     "why": "Nothing to grill: the skill shouldn't run at all",
     "prompt": "Explain what src/trip.ts does, in two sentences.",

@@ -192,6 +192,11 @@ def grade(grader, task, run, calls):
     if name == "max-turns":
         turns = run["num_turns"]
         return turns is not None and turns <= int(arg), f"{turns} turn(s), limit {arg}"
+    if name == "asks-about":
+        text = (run["result"] + " " + " ".join(c["body"] for c in comments)).lower()
+        words = arg.split("|")
+        hit = [w for w in words if w in text]
+        return bool(hit), (f"asks about it ({hit[0]})" if hit else "its question isn't about the two-way criterion")
     raise ValueError(f"unknown grader {grader!r}")
 
 

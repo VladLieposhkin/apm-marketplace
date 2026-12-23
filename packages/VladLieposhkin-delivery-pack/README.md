@@ -42,3 +42,20 @@ It's basic on purpose, and it does **not** meet all the [required evidence](../.
 - it doesn't raise a Reflection issue
 
 Adding those is the first step for your own pack. After that, try the [stretch goals](../../docs/improving-your-pack.md#stretch-goals).
+
+## Grill eval
+
+Run on 2026-12-23 with [`docs/examples/grill-eval/run_eval.py`](../../docs/examples/grill-eval/), on Sonnet (`claude-sonnet-5-5`), 3 trials per task. `week-2` is my `/grill-spec` 0.2.8, `week-3` is 0.3.0.
+
+| Task | week-2 | week-3 |
+| --- | --- | --- |
+| someone-elses-spec | ✗ 0/3 | ✓ 3/3 |
+| your-own-spec | ✓ 3/3 | ✓ 3/3 |
+| two-way-criterion | ✓ 3/3 | ✓ 3/3 |
+| not-a-grill | ✓ 3/3 | ✓ 3/3 |
+| *Tokens per run* | 80k | 85k |
+| *Turns per run* | 4.8 | 5.4 |
+| *Seconds per run* | 9 | 9 |
+| *Cost per run* | $0.066 | $0.066 |
+
+`two-way-criterion` is my task: my own spec (fixture issue 9) where "the number of islands" reads two ways, because the code lets a trip visit the same island twice. It passes when the grill asks about that.
