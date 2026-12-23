@@ -574,8 +574,10 @@ Try the hook in the room if there's time: ask Claude to "fix the failing test" i
 <div class="stage now" v-click><span class="sn">3</span><div><strong>One script, two uses</strong> <code>check_tests_unchanged.py</code> in <code>.apm/hooks/scripts/</code>: the hook before every edit, the check after the code</div></div>
 </div>
 
+<div class="note" v-click>Sync your apm-marketplace fork's <code>main</code> first: the example files you copy this week were added after most forks were made.</div>
+
 </div>
-<div>
+<div v-click>
 
 <div class="label">Not this week</div>
 
@@ -862,7 +864,7 @@ The inputs on the left come with the example. In block D they write their own: t
 2. Run: claude -p gets the task's prompt. When it runs gh, the fake one answers from issues.json and logs any write. It leaves two files.
 3. Grade: the graders the task named (tasks.json lists them) read only those two files. "Wrote nothing on GitHub" and "commented on #7" in the output come straight from gh-log.jsonl.
 4. The table. Then: one run proves one run. Block D runs both their grills on all three tasks and one of their own, three trials each, 24 runs: did the change work every time, and did it break your-own-spec?
-If it goes wrong live, re-grade a saved run: python docs/examples/grill-eval/run_eval.py --grade docs/examples/grill-eval/results/20261219-225726 --tasks someone-elses-spec. results/ is gitignored, so saved runs exist only on the machine that made them. Add --explain to see every file and grader.
+If it goes wrong live, re-grade a saved run: python docs/examples/grill-eval/run_eval.py --grade docs/examples/grill-eval/results/20261221-093014 --tasks someone-elses-spec. results/ is gitignored, so saved runs exist only on the machine that made them. Add --explain to see every file and grader.
 -->
 
 ---

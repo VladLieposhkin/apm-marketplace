@@ -1,6 +1,6 @@
 # Run /deliver-item headless on one issue, and keep its run.json as evidence.
 # Windows PowerShell 5.1 (and ISE) or PowerShell 7. Run it from your island-hopper fork:
-#   powershell -ExecutionPolicy Bypass -File scripts\run-headless.ps1 <issue-number>
+#   powershell -ExecutionPolicy Bypass -File ..\apm-marketplace\packages\<github-user>-delivery-pack\scripts\run-headless.ps1 <issue-number>
 param([Parameter(Mandatory)][int]$IssueNumber)
 
 # A file the pack didn't make stops the run: it asks what to do with it, and nobody is there to answer.
@@ -56,6 +56,7 @@ if ((git branch --show-current) -eq "issue-$IssueNumber") {
     Write-Host "Committed $outFile on issue-$IssueNumber."
 } else {
     Write-Host "The run didn't end on issue-$IssueNumber, so $outFile isn't committed. Read the result below." -ForegroundColor Yellow
+    Write-Host "Before the next run, clear it: git clean -fd .verification/issue-$IssueNumber" -ForegroundColor Yellow
 }
 
 $r = Get-Content $outFile -Raw | ConvertFrom-Json

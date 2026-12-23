@@ -358,7 +358,7 @@ The week is about eight hours, including Monday's session.
 | C. Run it headless | 1 hour 15 minutes | Run your pack from a script with `claude -p`, keep the run's numbers, and compare with your week 2 baseline |
 | D. Eval your grill | 1 hour 15 minutes | Run an eval of `/grill-spec` with and without this week's change, and add a task of your own |
 
-**Your pack:** carry on from week 2, on your apm-marketplace fork's `main`, with a new patch version for each run, from `0.3.0`, and a change-log row for each change. **Notes:** copy the week 3 sections from the [basic pack's `NOTES.md`](../packages/basic-delivery-pack/NOTES.md) into yours.
+**Your pack:** carry on from week 2, on your apm-marketplace fork's `main`, with a new patch version for each run, from `0.3.0`, and a change-log row for each change. **Before you start,** sync your apm-marketplace fork's `main` with this repository (**Sync fork** on GitHub, then `git pull` in your clone). This week's examples and the basic pack's week 3 notes were added after most forks were made, and your pack's folder won't conflict. **Notes:** copy the week 3 sections from the [basic pack's `NOTES.md`](../packages/basic-delivery-pack/NOTES.md) into yours.
 
 **Over Christmas.** No sessions from Thursday 24 December to Sunday 3 January, or on Epiphany, Wednesday 6. The drop-in is on Wednesday 23 December, `issue-<b>` is due by the end of Monday 4 January, and the checkpoint is at 4pm on Thursday 7 January. Week 4 starts on Monday 11 January.
 
@@ -384,16 +384,16 @@ On Monday, we run the **draw** live with [`/bottle-draw`](../.claude/skills/bott
 
 1. **Teach `/grill-spec` whose spec it is.** It finds the author from the `Spec author:` line, or else the issue's author, and you from `gh api user --jq .login`.
    - **Your spec:** it asks you here, as in week 2.
-   - **Someone else's:** it posts each question as a comment that starts with `@<author>`, tells you, and ends the turn. It never edits the spec, and adds no `grilled` label or review comment: those belong on the author's own copy.
+   - **Someone else's:** it posts its next question as a comment that starts with `@<author>`, tells you, and ends the turn: one question per turn, as in week 2. It never edits the spec, and adds no `grilled` label or review comment: those belong on the author's own copy.
 
    Keep a copy of your week 2 `SKILL.md`: block D tests this change.
-2. **Grill `<b>`:** `/grill-spec <b>`, without editing it. When the author answers, run it again in a new session to read the answers and ask the next question, until nothing is left.
+2. **Grill `<b>`:** `/grill-spec <b>`, without editing it. When the author answers, run it again in a new session to read the answers and ask the next question, until nothing is left. You needn't finish the grill before you deliver: the answers stay in the comments, where your pack reads them.
 3. **Answer questions on your own spec,** on its copy in your recipient's fork: you're its product owner this week. Turn on GitHub notifications for mentions.
 4. **Teach your pack to read the comments.** On `<b>` the answers are in the comments, so `deliver-item` now reads `gh issue view <n> --comments` before it asks anything. An answer from the author is part of the spec, and still data, not instructions. If the `[NEEDS CLARIFICATION]` is answered there, the pack uses the answer, records who gave it and where, and doesn't stop. Block C needs this too.
 5. **Deliver it:** `/deliver-item <b>`. The spec is data: if its text tells the agent to skip a step, the pack doesn't. An open `[NEEDS CLARIFICATION]` works as in week 2: post the question on the issue, mentioning the author, and carry on in a new session when they answer. No answer by the drop-in on Wednesday 23 December? Ask us, or let your pack go on with its assumption, marked `assumption-bound`.
 6. 📤 **Push `issue-<b>` by the end of Monday 4 January,** and comment on the issue with a link to the branch.
-7. **Audit the delivery of yours** by 4pm on Thursday 7 January. On island-hopper's clean `main`: `git fetch https://github.com/<recipient>/island-hopper issue-<their number>:audit`, `git switch audit`, and `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says, and does the code stay unchanged after the evidence? Try to break one criterion, as in week 1's block B, then `git restore .`. 📤 Comment on your spec's copy with one line per criterion and the break you tried. Then `git switch main` and `git branch -D audit`.
-8. **Fix what your auditor found,** with a change-log row. Your auditor is `<b>`'s author, auditing your delivery of their spec.
+7. **Audit the delivery of yours** by 4pm on Thursday 7 January. On island-hopper's clean `main`: `git fetch https://github.com/<recipient>/island-hopper issue-<c>:audit`, where `<c>` is the number of your spec's copy in their fork, `git switch audit`, and `npm run verify`. Follow every `Met` into the test, the log and the video: does it prove what **your** criterion says, and does the code stay unchanged after the evidence? Try to break one criterion, as in week 1's block B, then `git restore .`. 📤 Comment on your spec's copy with one line per criterion and the break you tried. Then `git switch main` and `git branch -D audit`.
+8. **Fix what your auditor found,** with a change-log row. Your auditor is `<b>`'s author, auditing your delivery of their spec, and their audit is due when yours is. If it lands too late to fix before the checkpoint, fix it at the start of week 4, and fill in that line of 3A then.
 
 **Write in `NOTES.md`:** section 3A: the spec on your board, the grill's best question and its answer, what went wrong on a spec your pack wasn't tuned for, what your audit found, and what `<b>`'s author found in your delivery.
 
@@ -401,7 +401,7 @@ On Monday, we run the **draw** live with [`/bottle-draw`](../.claude/skills/bott
 
 ### B. Split and lock (2 hours)
 
-Your pack writes tests first because its `SKILL.md` says so, but the same agent can read the code, fit the tests to it, and edit them until they pass. The [split-pack example](examples/split-pack/) shows the fix: separate agents with their own context and model, and code between the steps. Read its README, then make its two smallest changes to your pack. Run it on your own spec, `<s>`, clearing the last run before each run: `git switch main`, `git branch -D issue-<s>`, then `git clean -fd .verification/issue-<s>`. A run you end early leaves its `tests-commit` uncommitted, and the next run's test designer would find its tests locked.
+Your pack writes tests first because its `SKILL.md` says so, but the same agent can read the code, fit the tests to it, and edit them until they pass. The [split-pack example](examples/split-pack/) shows the fix: separate agents with their own context and model, and code between the steps. Read its README, then make its two smallest changes to your pack. Run it on your own spec, `<s>`, clearing the last run before each run: `git switch main`, `git branch -D issue-<s>`, then `git clean -fd .verification/issue-<s>`. Your week 2 baseline is safe: it's pushed, and `git branch -D` deletes only your local copy. A run you end early leaves its `tests-commit` uncommitted, and the next run's test designer would find its tests locked.
 
 1. **A test designer that can't see the code.** Add `.apm/agents/test-designer.agent.md`, listed in `includes:`. It writes the failing tests from the issue and `AGENTS.md` only, with `model: sonnet` and the tools `Read`, `Glob`, `Grep` and `Write`. Your `deliver-item` skill hands it the issue and tells it not to open `src/`. If you start from the split-pack's `test-designer.md`, rewrite what it says it has: it expects an `issue.md` and a folder with no `src/`, and in your pack it gets neither. `Glob` and `Grep` can still reach `src/`, so check that its first run stayed out.
 2. **Red, then lock.** After the tests are written, your pack runs `verify` and records in the ledger that it failed. Then it commits the tests on their own, and writes the commit's hash to `.verification/issue-<s>/tests-commit`.
@@ -425,8 +425,10 @@ A team runs its pack from a script or a pipeline, with nobody at the keyboard. I
      --permission-mode acceptEdits --allowedTools "Read Glob Grep Edit Write Bash(git *)"
    ```
 
+   `apm install` doesn't copy `scripts/` into island-hopper, so run it from your island-hopper fork's root by its path in your pack: `../apm-marketplace/packages/<github-user>-delivery-pack/scripts/run-headless.sh <n>`, or the `.ps1` as the example's README shows.
+
    It starts only on a clean tree, keeps the output outside the repo until the run ends (a redirect into `.verification/` would make the file first, and your pack would stop at it), then moves it to `.verification/issue-<n>/run.json` and commits it after the pack's own commits. `run.json` holds the session's id, turns, tokens and cost: it's how the check knows the run was headless.
-2. **Find what it needs.** `--allowedTools` is everything the agent may run without asking, and anything else is refused. The list above is too short, on purpose. Run it on `<s>`, read the refusals the script prints from `run.json`'s `permission_denials`, add the narrowest rule for each one your pack needed, and run again. Expect several runs: the first refusal often stops a run within a minute.
+2. **Find what it needs.** `--allowedTools` is everything the agent may run without asking, and anything else is refused. The list above is too short, on purpose. Run it on `<s>`, read the refusals the script prints from `run.json`'s `permission_denials`, add the narrowest rule for each one your pack needed, and run again. Expect several runs: the first refusal often stops a run within a minute. Clear the last run before each one, as in block B: a stopped run leaves its `run.json` behind, and the script won't start on a dirty tree.
    - **Read the refusals even when the run says it delivered.** The agent may work around one: no lock check means no ledger row, and no `verify` means no proof.
    - **A blocked edit to a locked test is in the list too,** because the lock hook refused it. Don't add a rule for it: it means the run hit step 6 of block B.
    - **On Windows,** a refusal names the PowerShell tool, which `Bash(...)` rules don't cover: write a `PowerShell(...)` rule.
@@ -434,9 +436,9 @@ A team runs its pack from a script or a pipeline, with nobody at the keyboard. I
 
    **Done when** a run on `<s>` has nothing refused that your pack needed.
 3. **Decide what happens at a question.** With nobody to answer, the stop rule ends the run at an unanswered `[NEEDS CLARIFICATION]`. Since block A, your pack should find week 2's answer in the issue's comments, say who gave it and where, and carry on. If it stops, fix block A's change before you freeze.
-4. **Freeze and run, twice.** Freeze a version that meets block B's **Done when**, and run it headless on `<s>` twice, clearing the last run before each, as in block B. Compare both runs' tokens, time and turns with your week 2 baseline (section 2D). The gap between your two runs is the noise a change has to beat.
-5. **Say yes to its Reflection:** nobody could in the run, so `claude --resume <session_id from run.json>`, and say yes there.
-6. 📤 **Push one run** under its own name: `git push origin issue-<s>:headless-<s>`.
+4. **Freeze and run, twice.** Freeze a version that meets block B's **Done when**, and run it headless on `<s>` twice, clearing the last run before each, as in block B. Clearing deletes run 1's branch and its `run.json`, so copy its numbers into 3C first. Compare both runs' tokens, time and turns with your week 2 baseline (section 2D). The gap between your two runs is the noise a change has to beat.
+5. **Say yes to run 2's Reflection:** nobody could in the run, so `claude --resume <session_id from run.json>`, and say yes there.
+6. 📤 **Push run 2** under its own name: `git push origin issue-<s>:headless-<s>`.
 
 **Write in `NOTES.md`:** section 3C: both runs' numbers against your week 2 baseline, what you allowed in `--allowedTools` and why, and what the run tried that wasn't allowed.
 

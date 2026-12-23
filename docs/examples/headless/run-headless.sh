@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run /deliver-item headless on one issue, and keep its run.json as evidence.
 # Mac, Linux, or Git Bash on Windows. Run it from your island-hopper fork:
-#   scripts/run-headless.sh <issue-number>
+#   ../apm-marketplace/packages/<github-user>-delivery-pack/scripts/run-headless.sh <issue-number>
 set -euo pipefail
 
 n="${1:?usage: run-headless.sh <issue-number>}"
@@ -47,6 +47,7 @@ if [ "$(git branch --show-current)" = "issue-$n" ]; then
   echo "Committed $out on issue-$n."
 else
   echo "The run didn't end on issue-$n, so $out isn't committed. Read the result below." >&2
+  echo "Before the next run, clear it: git clean -fd .verification/issue-$n" >&2
 fi
 
 # Check Python runs: on Windows, python3 can be a Microsoft Store placeholder that only prints a hint.

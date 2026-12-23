@@ -1,20 +1,20 @@
 # Example: a headless run script
 
-Block C of week 3 runs your pack with `claude -p`, with nobody at the keyboard. These two scripts do the same job, one per shell. Copy the one for your machine into your pack's `scripts/`, list it in `includes:`, and run it from your island-hopper fork with an issue number.
+Block C of week 3 runs your pack with `claude -p`, with nobody at the keyboard. These two scripts do the same job, one per shell. Copy the one for your machine into your pack's `scripts/`, list it in `includes:`, and run it from your island-hopper fork's root with an issue number. `apm install` doesn't copy `scripts/` into island-hopper, so run it by its path in your pack, next door in your apm-marketplace fork.
 
 **They allow too little, on purpose.** Their `--allowedTools` is reading, editing and git, and your pack needs more than that. Finding out what more is your job: see [Finding what your pack needs](#finding-what-your-pack-needs).
 
 | Your machine | Script | Run it with |
 | --- | --- | --- |
-| Mac, Linux, Git Bash on Windows | [`run-headless.sh`](run-headless.sh) | `scripts/run-headless.sh <n>` |
-| Windows PowerShell, ISE or PowerShell 7 | [`run-headless.ps1`](run-headless.ps1) | `powershell -ExecutionPolicy Bypass -File scripts\run-headless.ps1 <n>` |
+| Mac, Linux, Git Bash on Windows | [`run-headless.sh`](run-headless.sh) | `../apm-marketplace/packages/<github-user>-delivery-pack/scripts/run-headless.sh <n>` |
+| Windows PowerShell, ISE or PowerShell 7 | [`run-headless.ps1`](run-headless.ps1) | `powershell -ExecutionPolicy Bypass -File ..\apm-marketplace\packages\<github-user>-delivery-pack\scripts\run-headless.ps1 <n>` |
 
 Both scripts:
 
 1. **Refuse to start on a dirty tree.** A file your pack didn't make stops the run, because the pack asks what to do with it and nobody is there to answer.
 2. **Run `claude -p "/deliver-item <n>"`** with `--output-format json`, the `--allowedTools` list, `acceptEdits`, and the turn and budget limits.
 3. **Write the output outside the repo while the run goes on**, then move it to `.verification/issue-<n>/run.json`. A plain `> .verification/issue-<n>/run.json` creates the file before `claude` starts, and the pack finds it untracked on `main`.
-4. **Commit `run.json` on `issue-<n>`**, after the pack's own commits. If the run ended somewhere else, they leave it uncommitted and say so.
+4. **Commit `run.json` on `issue-<n>`**, after the pack's own commits. If the run ended somewhere else, they leave it uncommitted and say so. Clear it before the next run (`git clean -fd .verification/issue-<n>`), or the next run won't start on the dirty tree.
 5. **Print the time, turns, cost and Claude's final message**, then every command the run was refused, from `run.json`'s `permission_denials`.
 
 ## Finding what your pack needs
