@@ -118,7 +118,13 @@ This is what your pack does. The starter issue is written as a **spec** ([spec-d
 
 There are 16 badges, worth 4 points each in your grade, for up to five. You can earn five of them by doing the core weeks. The other 11 are for [stretch goals](#stretch-goals).
 
-A badge needs proof the grader can open: doing the work isn't enough. The grader reads the delivery branch you ask to have graded, its Reflection issue, and your pack, so leave the proof there. Below, "evidence folder" means `.verification/issue-<n>/` on that branch.
+A badge needs proof the grader can open: doing the work isn't enough. When you [ask for a grade](../README.md#step-7-get-graded), you send a link to one delivery branch. The grader reads only these three places, so leave the proof in one of them:
+
+- **Your delivery:** that one `issue-<n>` branch, in your **island-hopper** fork. Proof on any other branch isn't counted. In week 4, choose the mystery issue's branch if you can.
+- **Your pack:** `main` in your **apm-marketplace** fork.
+- **Your Reflection issue** for the pack version being graded. The grader finds it by [its title](#reflection-issues), so the version there must match.
+
+The easiest way is to build the badge into your pack, so every delivery leaves the proof. Below, "evidence folder" means `.verification/issue-<n>/` on the branch you have graded.
 
 The grader scores against the [rubric](../.claude/skills/grade-pack/rubric.md#d-stretch-badges-20), which lists all 16 as "stretch badges". If this page and the rubric ever differ, the rubric is right.
 
