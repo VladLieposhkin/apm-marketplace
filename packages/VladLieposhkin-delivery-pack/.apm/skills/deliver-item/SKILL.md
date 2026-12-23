@@ -55,8 +55,11 @@ Keep a timeline of the run in `.verification/issue-<number>/ledger.md`.
 
 ## 3. Implement
 
+- First, hand the new tests to the `test-designer` agent. Give it the issue's title and body and the author's answers from the comments, and tell it not to open `src/`. Don't write or change those tests yourself.
+- **Red.** Run the adapter's `verify` command with the new tests: `<verify> > .verification/issue-<number>/red.log 2>&1`. It must fail, because nothing is built yet. Add a ledger row with the step that failed. If it passes, the new tests check nothing new: stop and tell the user.
+- **Lock.** Commit only the new test files, with the message `Tests for #<number>`. Nothing else goes in this commit: every file in it is locked. Write its hash (`git rev-parse HEAD`) to `.verification/issue-<number>/tests-commit`, and add a ledger row with it.
 - Before you change any code, write `.verification/issue-<number>/plan.md` with:
-  - a table with one row per acceptance criterion and the columns **Criterion**, **How it's met**, **Proved by** (the test file and test name, or the runtime evidence) and **Evidence type** (`test`, `runtime` or `static`, as `AGENTS.md` describes)
+  - a table with one row per acceptance criterion and the columns **Criterion**, **How it's met**, **Proved by** (the test-designer's test file and test name, or the runtime evidence) and **Evidence type** (`test`, `runtime` or `static`, as `AGENTS.md` describes)
   - the files you will change, and why
   - the answer to each clarification question, and who gave it
   - the edge cases from the issue, and how each one is covered
@@ -65,7 +68,6 @@ Keep a timeline of the run in `.verification/issue-<number>/ledger.md`.
 - Work through `tasks.md` one task at a time. When a task is done, tick only that task (`- [x] …`), then start the next one.
 - Never tick more than one task in a single edit, and never tick a task before it's done. For example, don't tick "write the report" until the report file exists.
 - Make the smallest change that meets the acceptance criteria. Follow the existing code style.
-- Add tests for every criterion that can be tested automatically, where and how `AGENTS.md` says tests live.
 - For a criterion no automated test can prove, say why in its Evidence.
 - Don't delete, skip or weaken existing tests.
 
@@ -74,6 +76,8 @@ Keep a timeline of the run in `.verification/issue-<number>/ledger.md`.
 - Create `.verification/issue-<number>/`.
 - Run the adapter's `verify` command with its output saved: `<verify> > .verification/issue-<number>/verify.log 2>&1`. Read the result.
 - If it fails, fix the problem and run it again. If it still fails after three attempts, stop and report what is failing.
+- **Lock check.** After `verify` passes, run from the repository's root: `python3 .claude/hooks/VladLieposhkin-delivery-pack/scripts/check_tests_unchanged.py <number>`. Add a ledger row with its output. If it fails, stop and tell the user which locked test changed.
+- If a locked test looks wrong, or the hook blocks an edit to one, don't work around the lock: stop, tell the user which test and why, and end your turn.
 - After `verify` passes, record runtime evidence the way `AGENTS.md` describes, for **each** criterion a person can see in the running app. Give each such criterion its own moment, labelled with the criterion's number, that shows the proof.
 - Open each screenshot and check it shows what its label claims. If it doesn't, fix the walkthrough or the code, run `verify` again, and record again.
 - Cite this evidence as `runtime` in the report. It adds to the tests: it never replaces them.
@@ -90,9 +94,9 @@ Write `.verification/issue-<number>/report.md` by filling in `report-template.md
 ## 6. Commit, check and report
 
 - Commit in this order, after `verify` passes:
-  1. **Implementation commit:** everything outside `.verification/` (code, tests, walkthrough), with the message `Deliver #<number>: <issue title>`. Add a ledger row with its commit id.
+  1. **Implementation commit:** everything outside `.verification/` (code, walkthrough), with the message `Deliver #<number>: <issue title>`. Add a ledger row with its commit id.
   2. **Evidence commit:** `.verification/issue-<number>/`, with the message `Evidence for #<number>`. Don't change any file outside `.verification/` after the implementation commit.
-- Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that these are committed: `plan.md`, `tasks.md`, `ledger.md`, `report.md`, `verify.log`, and the runtime evidence `AGENTS.md` describes. Tell the user exactly what is missing, if anything.
+- Check with `git ls-tree -r --name-only HEAD .verification/issue-<number>/` that these are committed: `plan.md`, `tasks.md`, `ledger.md`, `report.md`, `verify.log`, `red.log`, `tests-commit`, and the runtime evidence `AGENTS.md` describes. Tell the user exactly what is missing, if anything.
 - Don't push or open a pull request unless the user asks you to.
 - Reply with a short summary, the acceptance-criteria table, the path to the report and the result of the check.
 - Then draft a Reflection issue and show it to the user:
