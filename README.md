@@ -18,7 +18,7 @@ New here? Start with the [four-week curriculum](docs/curriculum.md). It takes yo
 | ⚙️ [Deterministic code vs AI judgement](docs/deterministic-vs-ai.md) | What belongs in Python scripts and hooks, and what needs the model |
 | 🪙 [Tokens, cost and choosing models](docs/tokens-and-models.md) | Measuring and reducing token use, and picking the right model |
 | 📚 [Resources](docs/resources.md) | Links for anyone new to agents, APM, specs, testing or accessibility |
-| 🎓 [How grading works](grades/README.md) | How a pack is scored, and how to ask for a grade |
+| 🎓 [How grading works](grades/README.md) | How a pack is scored, and what to push for a grade |
 | 🏆 [Leaderboard](LEADERBOARD.md) | Graded packs, ranks and badges |
 
 ## How the two repositories fit together
@@ -189,7 +189,9 @@ Run the `fetch` and `add` or `set` lines once per pack before `apm pack`, and ch
 
 ## Step 7: Get graded
 
-Push your pack to your fork's `main`, then ask a maintainer for a grade, giving your pack name, its version, and the link to your pushed delivery branch. They run `/grade-pack` in this repository. It reads your pack from your fork's `main`, checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
+In week 4, there's nothing to send. Push your pack to your apm-marketplace fork's `main`, and your delivery of the mystery issue to `issue-<n>` in your island-hopper fork. A maintainer runs `/grade-pack <github-user>` in this repository, and it finds the delivery from the issue's title, so keep the title as it is, starting with `Mystery:`. If you want a different delivery graded, send a maintainer the link to its branch.
+
+The skill reads your pack from your fork's `main`, checks your evidence, re-runs the project's verify command on your delivery, scores it out of 100, awards badges and a rank, and opens a pull request with your grade.
 
 See the **[🏆 Leaderboard](LEADERBOARD.md)** and [how grading works](grades/README.md). Each new version of your pack can be graded again: push it to your fork's `main` first.
 

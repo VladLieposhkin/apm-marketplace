@@ -155,6 +155,8 @@
 
 /* Weekly rhythm */
 .rhythm { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.5rem; }
+.rhythm.four { grid-template-columns: repeat(4, 1fr); gap: 0.9rem; }
+.rhythm.four .dname { font-size: 1.6rem; }
 .day { background: var(--sand); border-radius: 14px; padding: 1.1rem 1.2rem; border-top: 6px solid var(--rust); }
 .day:nth-child(2) { background: var(--foam); border-top-color: var(--sea); }
 .day:nth-child(3) { background: #eaf4ec; border-top-color: #2f8a5b; }
@@ -780,11 +782,6 @@
 .ok { color: #2f8a5b; font-weight: 700; }
 .bad { color: var(--rust); font-weight: 700; }
 .mock-tag { font-size: 0.65rem; font-weight: 700; color: var(--rust); text-transform: uppercase; letter-spacing: 0.08em; }
-.eval-example .label + p { font-size: 0.82rem; margin-bottom: 0.4rem; }
-.eval-example ul { font-size: 0.82rem; margin: 0 0 0.4rem; }
-.eval-example li { margin: 0; line-height: 1.4; }
-.eval-example table { font-size: 0.78rem; margin: 0; }
-.eval-example td, .eval-example th { padding: 0.22rem 0.5rem; }
 
 /* History */
 .spec-map { width: 100%; height: auto; display: block; margin-top: 0.2rem; font-family: inherit; }
@@ -822,3 +819,107 @@
 /* Reflection */
 .reflect p { font-size: 0.82rem; margin-bottom: 0.4rem; }
 .reflect .stage { font-size: 0.8rem; }
+
+/* Week 3: the pack split into agents, with code between the steps */
+.split { display: grid; grid-template-columns: 7.5rem 1fr 1fr; gap: 0.35rem 0.8rem; align-items: stretch; font-size: 0.76rem; line-height: 1.35; }
+.split .sh { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.split .st { font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.4rem; }
+.split .st .n { background: var(--navy); color: #ffffff; border-radius: 999px; min-width: 1.4rem; height: 1.4rem; display: grid; place-items: center; font-size: 0.7rem; }
+.split .ag { background: var(--foam); border-radius: 8px; padding: 0.3rem 0.6rem; color: var(--navy); }
+.split .ag .m { float: right; font-size: 0.62rem; font-weight: 700; background: #ffffff; border-radius: 999px; padding: 0 0.45rem; color: var(--sea); }
+.split .code { background: var(--sand); border-radius: 8px; padding: 0.3rem 0.6rem; }
+.split .gate { background: #eaf4ec; border-left: 4px solid #2f8a5b; border-radius: 8px; padding: 0.3rem 0.6rem; }
+.split .none { color: var(--muted); padding: 0.3rem 0.6rem; }
+.hope { color: var(--rust); font-weight: 700; }
+
+/* An issue as it lands in a fork (week 3's draw) */
+.issue-mock {
+  background: #ffffff;
+  border: 1px solid #c9d9e3;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  box-shadow: 0 4px 14px rgba(8, 66, 95, 0.08);
+}
+.issue-mock .im-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem; }
+.issue-mock .im-num { font-weight: 400; color: var(--muted); }
+.issue-mock .im-quote {
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  border-left: 4px solid var(--sea);
+  padding: 0.1rem 0 0.1rem 0.7rem;
+  margin-bottom: 0.6rem;
+}
+.issue-mock .im-body { font-family: ui-monospace, Consolas, monospace; font-size: 0.75rem; line-height: 1.5; color: #9aabb6; }
+.im-after { font-size: 0.86rem; margin-top: 0.9rem; }
+.slidev-layout code.nowrap { white-space: nowrap; }
+.compact-steps .stage { font-size: 0.78rem; line-height: 1.35; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+.compact-steps .stage em { font-style: normal; font-weight: 600; color: var(--rust); }
+.slidev-layout .compact-steps code { font-size: 0.72rem; }
+.slidev-layout .hook-json code { font-size: 0.62rem; }
+.hook-json { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+/* Who runs each step of a skill (week 3's draw) */
+.mech { display: grid; grid-template-columns: 8.2rem 1fr 9.5rem; gap: 0.3rem 0.7rem; align-items: center; font-size: 0.74rem; line-height: 1.3; }
+.mech .sh { font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.mech .st { font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.4rem; }
+.mech .st .n { background: var(--navy); color: #ffffff; border-radius: 999px; min-width: 1.35rem; height: 1.35rem; display: grid; place-items: center; font-size: 0.68rem; }
+.slidev-layout .mech code { font-size: 0.68rem; }
+.mech .by { font-size: 0.68rem; font-weight: 700; border-radius: 999px; padding: 0.15rem 0.6rem; text-align: center; }
+.mech .by.cc { background: #eaf4ec; color: #2f6b47; }
+.mech .by.md { background: var(--foam); color: var(--sea); }
+.mech .by.py { background: #fdf0d2; color: var(--rust); }
+.mech + .note { margin-top: 0.7rem; }
+
+.slidev-layout .skill-src pre, .slidev-layout .skill-src code { font-size: 0.6rem !important; line-height: 1.3 !important; }
+.slidev-layout .skill-src pre code { background: transparent !important; padding: 0 !important; color: inherit; }
+.skill-src .slidev-code { padding: 0.6rem 0.8rem !important; margin: 0 !important; }
+.mech2 { display: flex; flex-direction: column; gap: 0.3rem; padding-top: 1.1rem; }
+.mech2 .row { display: grid; grid-template-columns: 1.35rem 1fr auto; gap: 0.5rem; align-items: start; font-size: 0.7rem; line-height: 1.3; color: var(--muted); }
+.mech2 .row strong { color: var(--navy); margin-right: 0.2rem; }
+.mech2 .n { background: var(--navy); color: #ffffff; border-radius: 999px; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; font-size: 0.66rem; font-weight: 700; }
+.slidev-layout .mech2 code { font-size: 0.62rem; }
+.mech2 .by { font-size: 0.6rem; font-weight: 700; border-radius: 999px; padding: 0.1rem 0.5rem; white-space: nowrap; }
+.mech2 .by.cc { background: #eaf4ec; color: #2f6b47; }
+.mech2 .by.md { background: var(--foam); color: var(--sea); }
+.mech2 .by.py { background: #fdf0d2; color: var(--rust); }
+.slidev-layout .skill-src pre code { white-space: pre-wrap !important; word-break: break-word; }
+.skill-src .slidev-code-line-numbers .line { display: inline-block; width: 100%; padding-left: 40px; text-indent: -40px; vertical-align: top; }
+
+/* A script in a skill vs a hook (week 3) */
+.cmp2 { display: grid; grid-template-columns: 8.5rem 1fr 1fr; gap: 0.35rem 0.8rem; font-size: 0.76rem; line-height: 1.35; color: var(--ink); }
+.cmp2 .sh { font-size: 0.95rem; font-weight: 700; color: var(--navy); padding-bottom: 0.2rem; border-bottom: 2px solid var(--foam); }
+.cmp2 .rl { font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rust); padding-top: 0.15rem; }
+.cmp2 > div:not(.sh):not(.rl) { background: #f6fafc; border-radius: 8px; padding: 0.3rem 0.6rem; }
+.cmp2 .soft { background: #fdf0d2 !important; }
+.cmp2 .hard { background: #eaf4ec !important; }
+.slidev-layout .cmp2 code { font-size: 0.68rem; }
+.cmp2 + .note { margin-top: 0.8rem; }
+
+/* Week 3: the grill eval, its files and how they fit */
+.eval-files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1.2rem; margin-top: 0.2rem; }
+.eval-files .ef-head { font-size: 0.72rem; font-weight: 700; color: var(--navy); margin-bottom: 0.2rem; }
+.eval-files .ef-head code { font-size: 0.7rem; }
+.eval-files .ef-n { display: inline-block; width: 1.15rem; height: 1.15rem; line-height: 1.15rem; border-radius: 50%; background: var(--rust); color: #fff; text-align: center; font-size: 0.65rem; margin-right: 0.35rem; }
+.slidev-layout .eval-files pre { font-size: 0.62rem !important; line-height: 1.35 !important; margin: 0 !important; padding: 0.4rem 0.6rem !important; border-radius: 8px; overflow: hidden; }
+.slidev-layout .eval-files pre code { background: transparent !important; padding: 0 !important; color: inherit; }
+.eval-map { width: 100%; height: auto; display: block; margin-top: 0.1rem; font-family: inherit; max-height: 21rem; }
+.eval-map .col { fill: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; }
+.eval-map .box { fill: #ffffff; stroke: #c4d4de; stroke-width: 1.2; }
+.eval-map .box.hot { fill: #fdf0d2; stroke: #d99a1e; }
+.eval-map .box.out { fill: #eef6fb; stroke: var(--sea); }
+.eval-map .box.table { fill: #eaf4ec; stroke: #2f8a5b; }
+.eval-map .run { fill: #f4f9fc; stroke: var(--sea); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.eval-map .t { fill: var(--navy); font-size: 14px; font-weight: 800; }
+.eval-map .d { fill: var(--muted); font-size: 11.5px; }
+.eval-map .m { fill: var(--ink); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; font-weight: 400; }
+.eval-map .lab { fill: var(--rust); font-size: 10.5px; font-family: ui-monospace, Consolas, monospace; }
+.eval-map .arrow { fill: none; stroke: var(--rust); stroke-width: 1.6; }
+.eval-map .step { fill: var(--rust); font-weight: 800; font-size: 12px; }
+.eval-map .step-in { fill: var(--rust); }
+.eval-map .arrow-head { fill: var(--rust); }
+.eval-cmd { margin-top: 0.3rem; }
+.eval-scope { display: grid; gap: 0.15rem; font-size: 0.74rem; color: var(--muted); margin: -0.2rem 0 0.55rem; }
+.eval-scope .es-l { display: inline-block; width: 4.6rem; font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--rust); }
+.slidev-layout .eval-scope code { font-size: 0.68rem; }
+.eval-note { margin-top: 0.6rem; font-size: 0.78rem; }

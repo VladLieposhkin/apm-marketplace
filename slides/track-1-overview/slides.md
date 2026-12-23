@@ -135,7 +135,7 @@ clicks: 4
 <VoyageMap :step="$clicks" />
 
 <!--
-~1:30. Click to sail the boat from island to island; the week's theme appears under the map. Read the themes, not the tasks. Week 3 includes a mystery issue: a new spec nobody has seen, to test whether your pack works on something it wasn't tuned for.
+~1:30. Click to sail the boat from island to island; the week's theme appears under the map. Read the themes, not the tasks. Week 4 includes a mystery issue: a new spec nobody has seen, to test whether your pack works on something it wasn't tuned for.
 -->
 
 ---
@@ -187,7 +187,7 @@ An automated check of your forks against the week's checkpoint, then feedback on
 | --- | --- |
 | 🏝️ 1 | Your own pack has delivered your issue |
 | 📜 2 | Typed evidence for every criterion · **baseline run** |
-| 🛡️ 3 | Before/after numbers, eval results, the mystery issue |
+| 🛡️ 3 | Locked tests, a headless run's numbers, an eval of the grill, the bottle swap |
 | 🎉 4 | **Your grade** and your demo |
 
 </div>

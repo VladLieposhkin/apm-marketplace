@@ -66,4 +66,4 @@ A table works well for the criteria. For example:
 
 Your pack says **what** to do and what proof to leave. The project's `AGENTS.md` says **how** to do it there. So your pack says "run the project's verify command", never `npm run verify`, and "put tests where `AGENTS.md` says", never `tests/unit/`.
 
-That's what lets the same pack work on the mystery issue in week 3, and on any other project with an `AGENTS.md`.
+That's what lets the same pack work on the mystery issue in week 4, and on any other project with an `AGENTS.md`.

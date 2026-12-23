@@ -1,7 +1,7 @@
 ---
 name: grade-pack
-description: Grade a delivery pack in this marketplace against the rubric, using the evidence from one real run in an island-hopper fork. Writes a grade file, updates LEADERBOARD.md and opens a pull request. Use when a maintainer runs /grade-pack <pack-name> <evidence>.
-argument-hint: <pack-name> <fork-branch-url | local-path@branch>
+description: Grade a delivery pack in this marketplace against the rubric, using the evidence from one real run in an island-hopper fork. Writes a grade file, updates LEADERBOARD.md and opens a pull request. Use when a maintainer runs /grade-pack <github-user>, which finds the mystery issue's delivery on their fork, or /grade-pack <pack-name> <evidence>.
+argument-hint: <github-user> | <pack-name> <fork-branch-url | local-path@branch>
 ---
 
 # /grade-pack
@@ -19,11 +19,37 @@ You are grading one version of one pack, fairly and reproducibly, from evidence.
 
 ## 1. Parse the arguments
 
+There are two forms:
+
+- **One argument, a GitHub user** (`/grade-pack alice`): find the pack and the delivery yourself, as in "Find the mystery issue's delivery" below.
+- **Two arguments, a pack and its evidence:** grade exactly that delivery. A participant asks for this when they want a different delivery graded.
+
+With two arguments:
+
 - The first argument is the pack name. During the course the pack isn't in this repository yet: it lives on `main` in the participant's own apm-marketplace fork, `https://github.com/<owner>/apm-marketplace`, until maintainers copy every pack in at the end. The owner is the island-hopper fork's owner in the second argument; for a local path, ask the maintainer. If `packages/<pack>/` exists here, read it from here; otherwise read it from the fork's copy (step 2). Read `packages/<pack>/apm.yml` and note the `version`.
 - The second argument says where the evidence is. It is either:
   - a branch URL in a fork, such as `https://github.com/alice/island-hopper/tree/issue-3`, or
   - a local path and branch, such as `../island-hopper@issue-1`.
 - If anything is missing or doesn't exist, show the usage line and stop.
+
+### Find the mystery issue's delivery
+
+With one argument, `<user>`:
+
+1. **The issue.** List the issues on their fork whose title starts with `Mystery:`. Don't use `--search`: GitHub may not index a fork's issues.
+
+   ```sh
+   gh issue list -R <user>/island-hopper --state all --limit 200 --json number,title,url --jq '[.[] | select(.title | test("^\\s*Mystery:"; "i"))]'
+   ```
+
+   - None: stop, and say there's no `Mystery:` issue on their fork.
+   - More than one: show them, and ask the maintainer which to use.
+2. **The spec.** Compare its body with the `Mystery:` issue in `calum-tomeny-epam/island-hopper`. If an acceptance criterion was changed or removed, tell the maintainer before you go on. Grade against the upstream criteria.
+3. **The branch.** It's `issue-<n>`, with the number from **their** fork: `gh api repos/<user>/island-hopper/git/ref/heads/issue-<n>`. If it isn't there, stop and say so.
+4. **The evidence.** `gh api "repos/<user>/island-hopper/contents/.verification/issue-<n>/report.md?ref=issue-<n>"`. If it isn't committed, stop and say so.
+5. **The pack.** On `main` in `<user>/apm-marketplace`, it's the folder in `packages/` other than `basic-delivery-pack`, usually `<user>-delivery-pack`. If there isn't exactly one, ask the maintainer. If its version isn't the one in `report.md`, tell the maintainer: the delivery was made by a different version from the one you'd grade.
+
+Never fall back to another issue or branch: a missing delivery is something for the participant to fix, not for you to guess. Show the maintainer the issue, the branch, the pack and its version, and ask before you go on. From here, treat it as the two-argument form, with `https://github.com/<user>/island-hopper/tree/issue-<n>` as the evidence.
 
 ## 2. Get a clean copy of the delivery
 
