@@ -999,7 +999,7 @@ A runs all week, because it waits on other people: grill today, push by Monday 4
 
 <div class="tool-card" v-click><div class="tool-ic">🦷</div><strong>Prove the tests bite</strong><span>After block B, remove the feature and show the locked tests fail. Bite Proof.</span></div>
 
-<div class="tool-card" v-click><div class="tool-ic">📈</div><strong>An eval set for the pack</strong><span>Your headless script on two practice issues, before and after a change. Eval Runner.</span></div>
+<div class="tool-card" v-click><div class="tool-ic">📈</div><strong>Eval the whole pack, not just the grill</strong><span>Block D tested one skill. This tests full deliveries: two practice issues, run headless before and after a change. Eval Runner.</span></div>
 
 <div class="tool-card" v-click><div class="tool-ic">🕵️</div><strong>A reviewer agent</strong><span>It reads only the diff and <code>report.md</code>, and challenges every <code>Met</code>. Second Opinion.</span></div>
 

@@ -457,10 +457,10 @@ One run proves one run. Did block A's change to `/grill-spec` work every time, a
 
 ### Stretch goals that fit this week
 
-Each builds on a block, and some earn a [badge](improving-your-pack.md#stretch-goals):
+Each builds on a block, and each earns a [badge](improving-your-pack.md#stretch-goals):
 
 - **Prove the tests bite** (🦷 Bite Proof): after block B, remove the feature and show the locked tests fail.
-- **An eval set for your pack** (📈 Eval Runner): run your headless script on two practice issues in the starter issue's style, and record criteria met, tokens and time, before and after a change.
+- **Eval the whole pack, not just the grill** (📈 Eval Runner): block D's eval tested one skill, your grill. This one tests full deliveries. Write two practice issues in the starter issue's style, and run your headless script on both. Change your pack, run both again, and compare criteria met, tokens and time.
 - **A reviewer agent** (🕵️ Second Opinion): an agent that reads only the diff and `report.md`, and challenges every `Met`.
 - **Right model, right job** (🪙 Token Wise): give the report to a small model, and compare the cost in `run.json`.
 
